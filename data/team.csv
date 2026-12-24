@@ -1,0 +1,20 @@
+rep_id,rep_name,role,region
+S01,Avery Vance,SDR,AMER
+S02,Shawn Joyce,SDR,AMER
+S03,Jamie Oakes,SDR,AMER
+S04,Marley Delgado,SDR,AMER
+B01,Marley Ivers,BDR,AMER
+B02,Robin Pruitt,BDR,AMER
+B03,Alex Reyes,BDR,AMER
+A01,Riley Hollis,AE,AMER
+A02,Finley Grant,AE,AMER
+A03,Robin Anders,AE,AMER
+A04,Noel Voss,AE,AMER
+A05,Blake Nash,AE,AMER
+S05,Ellis Quill,SDR,EMEA
+S06,Peyton Yates,SDR,EMEA
+B04,Harper Joyce,BDR,EMEA
+B05,Casey Whitley,BDR,EMEA
+A06,Riley Moss,AE,EMEA
+A07,Lee Sutter,AE,EMEA
+A08,Finley Gibbs,AE,EMEA

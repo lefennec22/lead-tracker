@@ -1,0 +1,8 @@
+event_id,event_name,event_type,event_date,region,cost,capture_method
+EV01,West Coast Tech Expo,Trade show,2026-02-18,AMER,145000,Prize drawing scan
+EV02,Spring Product Webinar,Webinar,2026-03-25,Global,18000,Webinar registration
+EV03,Dallas Partner Roadshow,Roadshow,2026-04-22,AMER,42000,Event registration
+EV04,EMEA Industry Summit,Trade show,2026-05-20,EMEA,120000,Prize drawing scan
+EV05,Customer Forum Salt Lake City,Conference,2026-06-24,AMER,95000,Event registration
+EV06,Q3 Virtual Summit,Webinar,2026-09-16,Global,25000,Webinar registration
+EV07,Fall Enterprise Tech Expo,Trade show,2026-11-04,AMER,217500,Prize drawing scan

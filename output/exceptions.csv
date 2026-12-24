@@ -1,0 +1,8 @@
+lead_id,email,check_type,check,scan_id,detail,action_needed
+,,Data,Missing or invalid email,S05174,"Scan S05174 (Quinn Underwood, Harbor Freight) at EMEA Industry Summit can't be matched to a lead.",Find the email (badge scan or registration) and re-upload
+L06376,dakota.gibbs21@gmail.com,Data,Possible duplicate person (same name and company),S07311,Dakota Gibbs (Riverbend Health) also appears as L00001 (dgibbs@riverbendhea.net). Review before merging.,"Confirm it's the same person, then merge the two leads in the CRM"
+L00012,pbrooks@summitlab.net,Process,Sales review overdue (over 7 days),,"Sent to sales 2026-03-13, no review after 262 days.",Sales manager to assign a reviewer and review now
+L00030,acalder@ironwoodlab.co,Process,Sent to sales without BDR qualification,,Sent to sales 1 time(s) with 0 BDR qualification call(s).,BDR to complete qualification; check the hand-off process
+L00047,qgrant@brightpathfin.com,Process,Opportunity created without sales acceptance,,"OP0003 ($28,600) created with no sales review accepting the lead.",Sales manager to confirm the opportunity is qualified
+L00055,kdunn@oakridgebui.io,Process,Sent back to BDR 3+ times,,Sales sent this lead back 3 times.,BDR and sales managers to agree on next step: opportunity or close
+L01820,ptran@highlandene.com,Data,Activity dated before first event,,SDR call on 2026-02-10 is before the lead's first event on 2026-02-19.,Correct the activity date in the CRM

@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event Lead Tracker - Demo</title>
+<style>
+  :root { color-scheme: light; --surface:#fff; --surface-2:#f6f6f4; --line:#e3e3df; --text:#191919;
+          --text-2:#666; --accent:#257de0; --critical:#dc3c3d; --serious:#f18a59; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --surface:#191919; --surface-2:#232323;
+          --line:#353535; --text:#efefef; --text-2:#9c9c9c; --accent:#338ced; } }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--surface); color:var(--text);
+         font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:1120px; margin:0 auto; padding:40px 24px 64px; }
+  h1 { font-size:28px; margin:0 0 4px; } h2 { font-size:19px; margin:44px 0 6px; }
+  h3 { font-size:15px; margin:18px 0 4px; }
+  .muted { color:var(--text-2); } .lead { color:var(--text-2); max-width:780px; }
+  .tag { font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--line);
+         color:var(--text-2); margin-left:8px; vertical-align:middle; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:12px; margin-top:28px; }
+  .tile { background:var(--surface-2); border-radius:12px; padding:16px 18px; }
+  .tile .label { font-size:13px; color:var(--text-2); }
+  .tile .value { font-size:28px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .tile .sub { font-size:12px; color:var(--text-2); }
+  svg { width:100%; height:auto; margin-top:12px; }
+  svg .lbl { font-size:13px; fill:var(--text); } svg .val { font-size:13px; font-weight:600; fill:var(--text); }
+  svg .sub { font-size:12px; fill:var(--text-2); } svg .fill { fill:var(--accent); }
+  svg .bar:hover .fill { opacity:.8; }
+  .scroll { overflow-x:auto; margin-top:12px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; font-size:12px; font-weight:600; color:var(--text-2);
+       border-bottom:1px solid var(--line); padding:8px 10px; white-space:nowrap; }
+  td { border-bottom:1px solid var(--line); padding:9px 10px; vertical-align:top; }
+  td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td.diag { color:var(--text-2); font-style:italic; }
+  td.ev { min-width:180px; }
+  table.compact td, table.compact th { padding:8px 6px; font-size:13px; }
+  table.compact th.num { white-space:normal; min-width:64px; } .nowrap { white-space:nowrap; }
+  th { white-space:normal; vertical-align:bottom; }
+  .cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; }
+  .badge { display:inline-flex; gap:5px; align-items:center; white-space:nowrap; font-size:12px;
+           font-weight:600; padding:3px 9px; border-radius:999px; border:1.5px solid var(--line); }
+  .badge.critical { border-color:var(--critical); } .badge.critical span { color:var(--critical); }
+  .badge.serious { border-color:var(--serious); } .badge.serious span { color:var(--serious); }
+  .small { font-size:12px; margin-top:4px; }
+  .callout { border-left:4px solid var(--serious); background:var(--surface-2); border-radius:8px;
+             padding:12px 16px; margin:12px 0; font-size:14px; }
+  details summary { cursor:pointer; } details[open] summary { margin-bottom:8px; font-weight:600; }
+  table.inner { font-size:13px; margin:4px 0 8px; } table.inner td, table.inner th { padding:5px 8px; }
+  details.block { border:1px solid var(--line); border-radius:10px; padding:10px 14px; margin-top:8px; }
+  footer { margin-top:56px; font-size:13px; color:var(--text-2); border-top:1px solid var(--line); padding-top:16px; }
+</style></head>
+<body><main>
+  <h1>Event Lead Tracker <span class="tag">Demo &middot; fake data</span></h1>
+  <p class="lead">Dedupes lead lists from 7 marketing events into one record per person, credits
+  each event on first touch and multi-touch, and follows every lead through SDR, BDR and sales review to an
+  opportunity, including leads sent back to BDR. Built by Barton Taylor. Report run December 24, 2026.</p>
+
+  <div class="tiles">
+    <div class="tile"><div class="label">Event list rows</div><div class="value">12,410</div>
+      <div class="sub">7 events</div></div>
+    <div class="tile"><div class="label">Unique leads</div><div class="value">10,588</div>
+      <div class="sub">1,822 repeat or unmatched rows</div></div>
+    <div class="tile"><div class="label">Leads at 2+ events</div><div class="value">1,672</div>
+      <div class="sub">16% of leads</div></div>
+    <div class="tile"><div class="label">Opportunities</div><div class="value">258</div>
+      <div class="sub">2.4% of leads</div></div>
+    <div class="tile"><div class="label">Pipeline created</div><div class="value">$13.5M</div>
+      <div class="sub">open opportunities</div></div>
+    <div class="tile"><div class="label">Planted problems caught</div><div class="value">7 of 7</div>
+      <div class="sub">test answer key</div></div>
+  </div>
+
+  <h2>Lead funnel</h2>
+  <p class="muted">Unique leads that reached each stage. Hover a bar for the share of all potential leads.</p>
+  <svg viewBox="0 0 720 264" role="img" aria-label="Lead funnel from potential lead to opportunity">
+  <g class="bar"><title>Potential leads: 10,588 leads (100.0% of potential leads)</title>
+    <text x="158" y="20.0" text-anchor="end" class="lbl">Potential leads</text>
+    <rect x="170" y="0" width="380.0" height="30" rx="4" class="fill"/>
+    <text x="560.0" y="20.0" class="val">10,588</text>
+    <text x="616.0" y="20.0" class="sub"></text>
+  </g>
+  <g class="bar"><title>Called by SDR: 8,082 leads (76.3% of potential leads)</title>
+    <text x="158" y="64.0" text-anchor="end" class="lbl">Called by SDR</text>
+    <rect x="170" y="44" width="290.1" height="30" rx="4" class="fill"/>
+    <text x="470.1" y="64.0" class="val">8,082</text>
+    <text x="518.1" y="64.0" class="sub">76.3% of previous</text>
+  </g>
+  <g class="bar"><title>Passed to BDR: 826 leads (7.8% of potential leads)</title>
+    <text x="158" y="108.0" text-anchor="end" class="lbl">Passed to BDR</text>
+    <rect x="170" y="88" width="29.6" height="30" rx="4" class="fill"/>
+    <text x="209.6" y="108.0" class="val">826</text>
+    <text x="241.6" y="108.0" class="sub">10.2% of previous</text>
+  </g>
+  <g class="bar"><title>Called by BDR: 793 leads (7.5% of potential leads)</title>
+    <text x="158" y="152.0" text-anchor="end" class="lbl">Called by BDR</text>
+    <rect x="170" y="132" width="28.5" height="30" rx="4" class="fill"/>
+    <text x="208.5" y="152.0" class="val">793</text>
+    <text x="240.5" y="152.0" class="sub">96.0% of previous</text>
+  </g>
+  <g class="bar"><title>Sent to sales: 437 leads (4.1% of potential leads)</title>
+    <text x="158" y="196.0" text-anchor="end" class="lbl">Sent to sales</text>
+    <rect x="170" y="176" width="15.7" height="30" rx="4" class="fill"/>
+    <text x="195.7" y="196.0" class="val">437</text>
+    <text x="227.7" y="196.0" class="sub">55.1% of previous</text>
+  </g>
+  <g class="bar"><title>Opportunity created: 258 leads (2.4% of potential leads)</title>
+    <text x="158" y="240.0" text-anchor="end" class="lbl">Opportunity created</text>
+    <rect x="170" y="220" width="9.3" height="30" rx="4" class="fill"/>
+    <text x="189.3" y="240.0" class="val">258</text>
+    <text x="221.3" y="240.0" class="sub">59.0% of previous</text>
+  </g></svg>
+
+  <h2>Event performance</h2>
+  <p class="muted"><b>First touch</b> credits each lead to the first event it attended. <b>Multi-touch</b>
+  splits each opportunity equally across every event the lead attended before the opportunity was created.
+  <b>SDR pass rate</b> is the share of called leads the SDR team passed to BDR; prize-drawing scans bring
+  many more names but far fewer real prospects. Uncalled leads count as <b>waiting</b> within
+  30 days of the event and <b>dropped</b> after that.</p>
+  <div class="callout"><b>SDR backlog: Fall Enterprise Tech Expo</b>
+  (2026-11-04). 1,735 of 4,213 new leads
+  (41%) are still waiting for a first call. The SDR team has made
+  first calls to about 105 of its leads a day over the last two weeks, so the list should be cleared in about 17 days (around December 17).
+  Its funnel numbers will keep growing until then.</div><p class="muted small">Older events: 771 leads were never called within 30 days and count as dropped.</p>
+  <div class="scroll"><table class="compact"><thead><tr><th>Event</th><th class="num">Cost</th>
+    <th class="num">New leads</th><th class="num">Repeat</th><th class="num">Called by SDR</th>
+    <th class="num">SDR pass rate</th>
+    <th class="num">SDR calls per opp</th><th class="num">Opps (first touch)</th>
+    <th class="num">Pipeline (first touch)</th><th class="num">Pipeline (multi-touch)</th>
+    <th class="num">Cost per opp</th><th class="num">Pipeline per $1</th></tr></thead>
+    <tbody>
+<tr><td class="ev"><b>West Coast Tech Expo</b><br><span class="muted nowrap">Trade show &middot; 2026-02-18</span>
+  <br><span class="muted nowrap">Prize drawing scan</span></td>
+  <td class="num">$145,000</td>
+  <td class="num">2,700</td>
+  <td class="num">0.0%</td>
+  <td class="num">88.2%<br><span class="muted small">318 dropped</span></td>
+  <td class="num">6.6%</td>
+  <td class="num">85.1</td>
+  <td class="num">56</td>
+  <td class="num">$2.4M</td>
+  <td class="num">$2.3M</td>
+  <td class="num">$2,589</td>
+  <td class="num"><b>16.4x</b></td></tr>
+<tr><td class="ev"><b>Spring Product Webinar</b><br><span class="muted nowrap">Webinar &middot; 2026-03-25</span>
+  <br><span class="muted nowrap">Webinar registration</span></td>
+  <td class="num">$18,000</td>
+  <td class="num">507</td>
+  <td class="num">22.0%</td>
+  <td class="num">87.0%<br><span class="muted small">66 dropped</span></td>
+  <td class="num">29.9%</td>
+  <td class="num">30.9</td>
+  <td class="num">29</td>
+  <td class="num">$1.7M</td>
+  <td class="num">$1.8M</td>
+  <td class="num">$621</td>
+  <td class="num"><b>97.1x</b></td></tr>
+<tr><td class="ev"><b>Dallas Partner Roadshow</b><br><span class="muted nowrap">Roadshow &middot; 2026-04-22</span>
+  <br><span class="muted nowrap">Event registration</span></td>
+  <td class="num">$42,000</td>
+  <td class="num">203</td>
+  <td class="num">21.9%</td>
+  <td class="num">90.6%<br><span class="muted small">19 dropped</span></td>
+  <td class="num">36.4%</td>
+  <td class="num">13.0</td>
+  <td class="num">28</td>
+  <td class="num">$1.4M</td>
+  <td class="num">$1.4M</td>
+  <td class="num">$1,500</td>
+  <td class="num"><b>34.5x</b></td></tr>
+<tr><td class="ev"><b>EMEA Industry Summit</b><br><span class="muted nowrap">Trade show &middot; 2026-05-20</span>
+  <br><span class="muted nowrap">Prize drawing scan</span></td>
+  <td class="num">$120,000</td>
+  <td class="num">1,950</td>
+  <td class="num">7.1%</td>
+  <td class="num">87.9%<br><span class="muted small">235 dropped</span></td>
+  <td class="num">5.9%</td>
+  <td class="num">83.5</td>
+  <td class="num">41</td>
+  <td class="num">$2.4M</td>
+  <td class="num">$2.4M</td>
+  <td class="num">$2,927</td>
+  <td class="num"><b>19.7x</b></td></tr>
+<tr><td class="ev"><b>Customer Forum Salt Lake City</b><br><span class="muted nowrap">Conference &middot; 2026-06-24</span>
+  <br><span class="muted nowrap">Event registration</span></td>
+  <td class="num">$95,000</td>
+  <td class="num">375</td>
+  <td class="num">21.9%</td>
+  <td class="num">86.9%<br><span class="muted small">49 dropped</span></td>
+  <td class="num">42.9%</td>
+  <td class="num">9.8</td>
+  <td class="num">66</td>
+  <td class="num">$3.5M</td>
+  <td class="num">$3.5M</td>
+  <td class="num">$1,439</td>
+  <td class="num"><b>36.6x</b></td></tr>
+<tr><td class="ev"><b>Q3 Virtual Summit</b><br><span class="muted nowrap">Webinar &middot; 2026-09-16</span>
+  <br><span class="muted nowrap">Webinar registration</span></td>
+  <td class="num">$25,000</td>
+  <td class="num">640</td>
+  <td class="num">22.0%</td>
+  <td class="num">86.9%<br><span class="muted small">84 dropped</span></td>
+  <td class="num">22.8%</td>
+  <td class="num">39.1</td>
+  <td class="num">29</td>
+  <td class="num">$1.7M</td>
+  <td class="num">$1.7M</td>
+  <td class="num">$862</td>
+  <td class="num"><b>68.5x</b></td></tr>
+<tr><td class="ev"><b>Fall Enterprise Tech Expo</b> <span class="tag nowrap">in progress</span><br><span class="muted nowrap">Trade show &middot; 2026-11-04</span>
+  <br><span class="muted nowrap">Prize drawing scan</span></td>
+  <td class="num">$217,500</td>
+  <td class="num">4,213</td>
+  <td class="num">22.0%</td>
+  <td class="num">58.8%<br><span class="muted small">1,735 waiting</span></td>
+  <td class="num">4.0%</td>
+  <td class="num">504.6</td>
+  <td class="num">9</td>
+  <td class="num">$0.4M</td>
+  <td class="num">$0.4M</td>
+  <td class="num">$24,167</td>
+  <td class="num"><b>1.8x</b></td></tr></tbody></table></div>
+
+  <h2>Overlap between events</h2>
+  <p class="muted">How many leads each pair of events shares. Darker cells share more leads; the diagonal
+  shows each event's unique leads.</p>
+  <div class="scroll"><table><thead><tr><th>Event</th><th class="num" title="West Coast Tech Expo">EV01</th><th class="num" title="Spring Product Webinar">EV02</th><th class="num" title="Dallas Partner Roadshow">EV03</th><th class="num" title="EMEA Industry Summit">EV04</th><th class="num" title="Customer Forum Salt Lake City">EV05</th><th class="num" title="Q3 Virtual Summit">EV06</th><th class="num" title="Fall Enterprise Tech Expo">EV07</th></tr></thead><tbody><tr><td><b>EV01</b> <span class="muted">West Coast Tech Expo</span></td><td class="num diag" title="2,700 unique leads at this event">2,700</td><td class="num" style="background:rgba(37,125,224,0.18)" title="143 leads attended both">143</td><td class="num" style="background:rgba(37,125,224,0.12)" title="52 leads attended both">52</td><td class="num" style="background:rgba(37,125,224,0.00)" title="0 leads attended both">0</td><td class="num" style="background:rgba(37,125,224,0.14)" title="79 leads attended both">79</td><td class="num" style="background:rgba(37,125,224,0.14)" title="81 leads attended both">81</td><td class="num" style="background:rgba(37,125,224,0.63)" title="762 leads attended both">762</td></tr><tr><td><b>EV02</b> <span class="muted">Spring Product Webinar</span></td><td class="num" style="background:rgba(37,125,224,0.18)" title="143 leads attended both">143</td><td class="num diag" title="650 unique leads at this event">650</td><td class="num" style="background:rgba(37,125,224,0.09)" title="9 leads attended both">9</td><td class="num" style="background:rgba(37,125,224,0.19)" title="149 leads attended both">149</td><td class="num" style="background:rgba(37,125,224,0.09)" title="20 leads attended both">20</td><td class="num" style="background:rgba(37,125,224,0.09)" title="19 leads attended both">19</td><td class="num" style="background:rgba(37,125,224,0.19)" title="155 leads attended both">155</td></tr><tr><td><b>EV03</b> <span class="muted">Dallas Partner Roadshow</span></td><td class="num" style="background:rgba(37,125,224,0.12)" title="52 leads attended both">52</td><td class="num" style="background:rgba(37,125,224,0.09)" title="9 leads attended both">9</td><td class="num diag" title="260 unique leads at this event">260</td><td class="num" style="background:rgba(37,125,224,0.00)" title="0 leads attended both">0</td><td class="num" style="background:rgba(37,125,224,0.09)" title="13 leads attended both">13</td><td class="num" style="background:rgba(37,125,224,0.09)" title="11 leads attended both">11</td><td class="num" style="background:rgba(37,125,224,0.14)" title="84 leads attended both">84</td></tr><tr><td><b>EV04</b> <span class="muted">EMEA Industry Summit</span></td><td class="num" style="background:rgba(37,125,224,0.00)" title="0 leads attended both">0</td><td class="num" style="background:rgba(37,125,224,0.19)" title="149 leads attended both">149</td><td class="num" style="background:rgba(37,125,224,0.00)" title="0 leads attended both">0</td><td class="num diag" title="2,099 unique leads at this event">2,099</td><td class="num" style="background:rgba(37,125,224,0.00)" title="0 leads attended both">0</td><td class="num" style="background:rgba(37,125,224,0.13)" title="71 leads attended both">71</td><td class="num" style="background:rgba(37,125,224,0.00)" title="0 leads attended both">0</td></tr><tr><td><b>EV05</b> <span class="muted">Customer Forum Salt Lake City</span></td><td class="num" style="background:rgba(37,125,224,0.14)" title="79 leads attended both">79</td><td class="num" style="background:rgba(37,125,224,0.09)" title="20 leads attended both">20</td><td class="num" style="background:rgba(37,125,224,0.09)" title="13 leads attended both">13</td><td class="num" style="background:rgba(37,125,224,0.00)" title="0 leads attended both">0</td><td class="num diag" title="480 unique leads at this event">480</td><td class="num" style="background:rgba(37,125,224,0.09)" title="12 leads attended both">12</td><td class="num" style="background:rgba(37,125,224,0.19)" title="155 leads attended both">155</td></tr><tr><td><b>EV06</b> <span class="muted">Q3 Virtual Summit</span></td><td class="num" style="background:rgba(37,125,224,0.14)" title="81 leads attended both">81</td><td class="num" style="background:rgba(37,125,224,0.09)" title="19 leads attended both">19</td><td class="num" style="background:rgba(37,125,224,0.09)" title="11 leads attended both">11</td><td class="num" style="background:rgba(37,125,224,0.13)" title="71 leads attended both">71</td><td class="num" style="background:rgba(37,125,224,0.09)" title="12 leads attended both">12</td><td class="num diag" title="820 unique leads at this event">820</td><td class="num" style="background:rgba(37,125,224,0.20)" title="163 leads attended both">163</td></tr><tr><td><b>EV07</b> <span class="muted">Fall Enterprise Tech Expo</span></td><td class="num" style="background:rgba(37,125,224,0.63)" title="762 leads attended both">762</td><td class="num" style="background:rgba(37,125,224,0.19)" title="155 leads attended both">155</td><td class="num" style="background:rgba(37,125,224,0.14)" title="84 leads attended both">84</td><td class="num" style="background:rgba(37,125,224,0.00)" title="0 leads attended both">0</td><td class="num" style="background:rgba(37,125,224,0.19)" title="155 leads attended both">155</td><td class="num" style="background:rgba(37,125,224,0.20)" title="163 leads attended both">163</td><td class="num diag" title="5,400 unique leads at this event">5,400</td></tr></tbody></table></div>
+
+  <h2>Sent back to BDR</h2>
+  <p class="muted">Why sales sent leads back, the BDR's estimated deal value, and how many the BDR team
+  resubmitted. Open a reason below the table to see its leads, largest estimated value first.</p>
+  <div class="scroll"><table><thead><tr><th>Reason</th><th class="num">Sent back</th>
+    <th class="num">Avg est. value</th><th class="num">Est. value range</th>
+    <th class="num">Resubmitted</th><th class="num">Became opportunity</th></tr></thead>
+    <tbody><tr><td>Too small for sales</td><td class="num">79</td>
+  <td class="num">$13,625</td>
+  <td class="num">$4,300 &ndash; $19,800</td>
+  <td class="num">11 (13.9%)</td><td class="num">8</td></tr><tr><td>Need more discovery</td><td class="num">32</td>
+  <td class="num">$46,659</td>
+  <td class="num">$16,200 &ndash; $174,200</td>
+  <td class="num">5 (15.6%)</td><td class="num">2</td></tr><tr><td>Not decision maker</td><td class="num">22</td>
+  <td class="num">$47,323</td>
+  <td class="num">$11,200 &ndash; $137,500</td>
+  <td class="num">3 (13.6%)</td><td class="num">2</td></tr><tr><td>No budget this year</td><td class="num">22</td>
+  <td class="num">$49,759</td>
+  <td class="num">$21,600 &ndash; $88,800</td>
+  <td class="num">3 (13.6%)</td><td class="num">2</td></tr><tr><td>Timing - revisit next quarter</td><td class="num">21</td>
+  <td class="num">$52,871</td>
+  <td class="num">$22,600 &ndash; $99,700</td>
+  <td class="num">0 (0.0%)</td><td class="num">0</td></tr><tr><td>Already a customer</td><td class="num">21</td>
+  <td class="num">$62,510</td>
+  <td class="num">$13,400 &ndash; $157,700</td>
+  <td class="num">5 (23.8%)</td><td class="num">2</td></tr></tbody></table></div>
+  <h3>Leads sent back, by reason</h3>
+  <details class="block"><summary>Too small for sales <span class="muted">(79 leads)</span></summary>
+      <div class="scroll"><table class="inner"><thead><tr><th>Lead</th><th>Company</th>
+      <th class="num">Est. value</th><th class="num">Sent to sales</th><th class="num">Sent back</th>
+      <th>BDR / sales rep</th><th>What happened next</th></tr></thead>
+      <tbody><tr><td><b>L05316</b> <span class="muted">Charlie Ortiz</span></td>
+      <td>Bluewater Logistics <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$19,800</b></td>
+      <td class="num">2026-06-11</td>
+      <td class="num">2026-06-12</td>
+      <td>B04 / A07</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00821</b> <span class="muted">Logan Lang</span></td>
+      <td>Silverline Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$19,700</b></td>
+      <td class="num">2026-03-01</td>
+      <td class="num">2026-03-02</td>
+      <td>B02 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L04324</b> <span class="muted">Reese Dunn</span></td>
+      <td>Highland Energy <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$19,500</b></td>
+      <td class="num">2026-06-06</td>
+      <td class="num">2026-06-10</td>
+      <td>B04 / A06</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L06228</b> <span class="muted">Lee Zeller</span></td>
+      <td>Pinecrest Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$19,500</b></td>
+      <td class="num">2026-10-07</td>
+      <td class="num">2026-10-11</td>
+      <td>B01 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03381</b> <span class="muted">Cameron Pruitt</span></td>
+      <td>Brightpath Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$19,400</b></td>
+      <td class="num">2026-05-02</td>
+      <td class="num">2026-05-09</td>
+      <td>B01 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05520</b> <span class="muted">Harper Voss</span></td>
+      <td>Riverbend Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$19,400</b></td>
+      <td class="num">2026-07-08</td>
+      <td class="num">2026-07-13</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L01241</b> <span class="muted">Finley Grant</span></td>
+      <td>Northpeak Health <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$19,000</b></td>
+      <td class="num">2026-02-28</td>
+      <td class="num">2026-03-03</td>
+      <td>B03 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00661</b> <span class="muted">Kendall Vance</span></td>
+      <td>Granite Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$18,700</b></td>
+      <td class="num">2026-03-09</td>
+      <td class="num">2026-03-10</td>
+      <td>B03 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03334</b> <span class="muted">Marley Lang</span></td>
+      <td>Ironwood Retail <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$18,500</b></td>
+      <td class="num">2026-05-03</td>
+      <td class="num">2026-05-04</td>
+      <td>B02 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05464</b> <span class="muted">Casey Dunn</span></td>
+      <td>Harbor Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$18,400</b></td>
+      <td class="num">2026-07-02</td>
+      <td class="num">2026-07-08</td>
+      <td>B01 / A02</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03038</b> <span class="muted">Harper Quill</span></td>
+      <td>Copperleaf Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$18,300</b></td>
+      <td class="num">2026-04-13</td>
+      <td class="num">2026-04-16</td>
+      <td>B02 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L10328</b> <span class="muted">Jamie Ewing</span></td>
+      <td>Brightpath Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$18,300</b></td>
+      <td class="num">2026-11-21</td>
+      <td class="num">2026-11-26</td>
+      <td>B03 / A03</td>
+      <td>Resubmitted at $32,300</td></tr><tr><td><b>L03305</b> <span class="muted">Toni Ortiz</span></td>
+      <td>Brightpath Financial <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$18,000</b></td>
+      <td class="num">2026-05-06</td>
+      <td class="num">2026-05-09</td>
+      <td>B02 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00518</b> <span class="muted">Parker Ortiz</span></td>
+      <td>Brightpath Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$17,900</b></td>
+      <td class="num">2026-03-20</td>
+      <td class="num">2026-03-24</td>
+      <td>B02 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05410</b> <span class="muted">Taylor Ewing</span></td>
+      <td>Clearview Retail <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$17,900</b></td>
+      <td class="num">2026-07-17</td>
+      <td class="num">2026-07-22</td>
+      <td>B02 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05672</b> <span class="muted">Cameron Crane</span></td>
+      <td>Riverbend Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$17,000</b></td>
+      <td class="num">2026-07-16</td>
+      <td class="num">2026-07-21</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L04462</b> <span class="muted">Rowan Novak</span></td>
+      <td>Silverline Health <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$16,900</b></td>
+      <td class="num">2026-05-30</td>
+      <td class="num">2026-06-04</td>
+      <td>B04 / A06</td>
+      <td>Opportunity OP0142 ($26,300)</td></tr><tr><td><b>L01918</b> <span class="muted">Logan Ellery</span></td>
+      <td>Keystone Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$16,800</b></td>
+      <td class="num">2026-03-19</td>
+      <td class="num">2026-03-24</td>
+      <td>B03 / A04</td>
+      <td>Opportunity OP0012 ($27,800)</td></tr><tr><td><b>L02882</b> <span class="muted">Rowan Whitley</span></td>
+      <td>Riverbend Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$16,800</b></td>
+      <td class="num">2026-04-06</td>
+      <td class="num">2026-04-07</td>
+      <td>B02 / A04</td>
+      <td>Resubmitted at $40,700</td></tr><tr><td><b>L06029</b> <span class="muted">Jordan Holt</span></td>
+      <td>Brightpath Logistics <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$16,800</b></td>
+      <td class="num">2026-10-03</td>
+      <td class="num">2026-10-07</td>
+      <td>B05 / A08</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05398</b> <span class="muted">Hayden Grant</span></td>
+      <td>Riverbend Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$16,700</b></td>
+      <td class="num">2026-07-01</td>
+      <td class="num">2026-07-06</td>
+      <td>B03 / A03</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L01546</b> <span class="muted">Parker Yates</span></td>
+      <td>Northpeak Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$16,600</b></td>
+      <td class="num">2026-03-18</td>
+      <td class="num">2026-03-20</td>
+      <td>B03 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05734</b> <span class="muted">Drew Tran</span></td>
+      <td>Keystone Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$16,500</b></td>
+      <td class="num">2026-07-08</td>
+      <td class="num">2026-07-15</td>
+      <td>B01 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05388</b> <span class="muted">Quinn Vance</span></td>
+      <td>Northpeak Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$16,300</b></td>
+      <td class="num">2026-07-06</td>
+      <td class="num">2026-07-12</td>
+      <td>B03 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03387</b> <span class="muted">Alex Fairley</span></td>
+      <td>Stonegate Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$16,200</b></td>
+      <td class="num">2026-05-12</td>
+      <td class="num">2026-05-13</td>
+      <td>B02 / A05</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03764</b> <span class="muted">Riley Joyce</span></td>
+      <td>Oakridge Media <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$16,000</b></td>
+      <td class="num">2026-06-27</td>
+      <td class="num">2026-07-03</td>
+      <td>B05 / A08</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05722</b> <span class="muted">Rowan Calder</span></td>
+      <td>Brightpath Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$15,600</b></td>
+      <td class="num">2026-07-02</td>
+      <td class="num">2026-07-05</td>
+      <td>B01 / A02</td>
+      <td>Opportunity OP0216 ($21,000)</td></tr><tr><td><b>L02932</b> <span class="muted">Hayden Lang</span></td>
+      <td>Ironwood Financial <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$15,500</b></td>
+      <td class="num">2026-04-22</td>
+      <td class="num">2026-04-24</td>
+      <td>B01 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00101</b> <span class="muted">Hayden Barlow</span></td>
+      <td>Ironwood Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$15,400</b></td>
+      <td class="num">2026-03-15</td>
+      <td class="num">2026-03-22</td>
+      <td>B03 / A03</td>
+      <td>Resubmitted at $27,200</td></tr><tr><td><b>L00060</b> <span class="muted">Sam Young</span></td>
+      <td>Cedar Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$15,300</b></td>
+      <td class="num">2026-03-15</td>
+      <td class="num">2026-03-19</td>
+      <td>B02 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L04092</b> <span class="muted">Jamie Brooks</span></td>
+      <td>Ironwood Media <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$15,200</b></td>
+      <td class="num">2026-06-21</td>
+      <td class="num">2026-06-24</td>
+      <td>B04 / A07</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L01445</b> <span class="muted">Jamie Ewing</span></td>
+      <td>Oakridge Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$15,000</b></td>
+      <td class="num">2026-03-07</td>
+      <td class="num">2026-03-10</td>
+      <td>B03 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05461</b> <span class="muted">Ellis Oakes</span></td>
+      <td>Bluewater Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$15,000</b></td>
+      <td class="num">2026-07-07</td>
+      <td class="num">2026-07-09</td>
+      <td>B02 / A05</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L05729</b> <span class="muted">Rowan Keller</span></td>
+      <td>Oakridge Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$15,000</b></td>
+      <td class="num">2026-07-11</td>
+      <td class="num">2026-07-17</td>
+      <td>B01 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05362</b> <span class="muted">Casey Brooks</span></td>
+      <td>Stonegate Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$14,800</b></td>
+      <td class="num">2026-07-14</td>
+      <td class="num">2026-07-17</td>
+      <td>B03 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00871</b> <span class="muted">Marley Irving</span></td>
+      <td>Stonegate Health <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$14,700</b></td>
+      <td class="num">2026-03-07</td>
+      <td class="num">2026-03-14</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05622</b> <span class="muted">Toni Reyes</span></td>
+      <td>Highland Financial <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$14,700</b></td>
+      <td class="num">2026-07-12</td>
+      <td class="num">2026-07-18</td>
+      <td>B01 / A02</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L04770</b> <span class="muted">Quinn Rhodes</span></td>
+      <td>Stonegate Health <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$14,500</b></td>
+      <td class="num">2026-06-05</td>
+      <td class="num">2026-06-07</td>
+      <td>B04 / A08</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05556</b> <span class="muted">Sam Holt</span></td>
+      <td>Clearview Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$14,500</b></td>
+      <td class="num">2026-07-03</td>
+      <td class="num">2026-07-05</td>
+      <td>B01 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05671</b> <span class="muted">Cameron Wolfe</span></td>
+      <td>Oakridge Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$14,500</b></td>
+      <td class="num">2026-07-10</td>
+      <td class="num">2026-07-11</td>
+      <td>B03 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00441</b> <span class="muted">Riley Gibbs</span></td>
+      <td>Ironwood Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$14,400</b></td>
+      <td class="num">2026-03-16</td>
+      <td class="num">2026-03-22</td>
+      <td>B02 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03361</b> <span class="muted">Sawyer Sutter</span></td>
+      <td>Cedar Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$14,200</b></td>
+      <td class="num">2026-05-12</td>
+      <td class="num">2026-05-13</td>
+      <td>B02 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L01060</b> <span class="muted">Rowan Fairley</span></td>
+      <td>Ironwood Health <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$14,000</b></td>
+      <td class="num">2026-03-01</td>
+      <td class="num">2026-03-03</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L04677</b> <span class="muted">Kendall Calder</span></td>
+      <td>Highland Systems <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$14,000</b></td>
+      <td class="num">2026-06-08</td>
+      <td class="num">2026-06-13</td>
+      <td>B05 / A08</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L00397</b> <span class="muted">Kendall Vance</span></td>
+      <td>Harbor Labs <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$13,600</b></td>
+      <td class="num">2026-03-17</td>
+      <td class="num">2026-03-19</td>
+      <td>B01 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06035</b> <span class="muted">Dakota Nash</span></td>
+      <td>Lakeshore Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$13,600</b></td>
+      <td class="num">2026-10-05</td>
+      <td class="num">2026-10-11</td>
+      <td>B03 / A02</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L06375</b> <span class="muted">Quinn Crane</span></td>
+      <td>Bluewater Retail <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$13,500</b></td>
+      <td class="num">2026-10-06</td>
+      <td class="num">2026-10-11</td>
+      <td>B05 / A08</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02984</b> <span class="muted">Kendall Novak</span></td>
+      <td>Stonegate Foods <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$13,400</b></td>
+      <td class="num">2026-04-18</td>
+      <td class="num">2026-04-19</td>
+      <td>B04 / A08</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L01846</b> <span class="muted">Jesse Nash</span></td>
+      <td>Copperleaf Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$13,200</b></td>
+      <td class="num">2026-03-26</td>
+      <td class="num">2026-03-31</td>
+      <td>B03 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05607</b> <span class="muted">Marley Crane</span></td>
+      <td>Riverbend Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$12,300</b></td>
+      <td class="num">2026-06-29</td>
+      <td class="num">2026-06-30</td>
+      <td>B02 / A05</td>
+      <td>Opportunity OP0219 ($28,200)</td></tr><tr><td><b>L05476</b> <span class="muted">Robin Anders</span></td>
+      <td>Redrock Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$12,100</b></td>
+      <td class="num">2026-07-10</td>
+      <td class="num">2026-07-12</td>
+      <td>B01 / A04</td>
+      <td>Opportunity OP0184 ($23,700)</td></tr><tr><td><b>L03338</b> <span class="muted">Ellis Pruitt</span></td>
+      <td>Silverline Labs <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$11,900</b></td>
+      <td class="num">2026-05-11</td>
+      <td class="num">2026-05-15</td>
+      <td>B01 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06233</b> <span class="muted">Toni Wolfe</span></td>
+      <td>Granite Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$11,600</b></td>
+      <td class="num">2026-10-05</td>
+      <td class="num">2026-10-06</td>
+      <td>B02 / A05</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03188</b> <span class="muted">Quinn Irving</span></td>
+      <td>Cedar Builders <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$11,500</b></td>
+      <td class="num">2026-04-03</td>
+      <td class="num">2026-04-06</td>
+      <td>B05 / A06</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L05562</b> <span class="muted">Rowan Ellery</span></td>
+      <td>Harbor Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$11,300</b></td>
+      <td class="num">2026-07-04</td>
+      <td class="num">2026-07-11</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05746</b> <span class="muted">Avery Ellery</span></td>
+      <td>Clearview Foods <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$11,100</b></td>
+      <td class="num">2026-09-27</td>
+      <td class="num">2026-09-30</td>
+      <td>B05 / A08</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03256</b> <span class="muted">Finley Yates</span></td>
+      <td>Cedar Health <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$10,900</b></td>
+      <td class="num">2026-05-08</td>
+      <td class="num">2026-05-10</td>
+      <td>B01 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02772</b> <span class="muted">Sam Joyce</span></td>
+      <td>Silverline Media <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$10,700</b></td>
+      <td class="num">2026-04-10</td>
+      <td class="num">2026-04-17</td>
+      <td>B04 / A06</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06140</b> <span class="muted">Robin Shah</span></td>
+      <td>Silverline Energy <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$10,500</b></td>
+      <td class="num">2026-10-08</td>
+      <td class="num">2026-10-13</td>
+      <td>B04 / A06</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L04268</b> <span class="muted">Peyton Tran</span></td>
+      <td>Granite Systems <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$10,400</b></td>
+      <td class="num">2026-06-25</td>
+      <td class="num">2026-06-29</td>
+      <td>B05 / A06</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02121</b> <span class="muted">Drew Voss</span></td>
+      <td>Redrock Financial <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$10,200</b></td>
+      <td class="num">2026-03-18</td>
+      <td class="num">2026-03-19</td>
+      <td>B03 / A03</td>
+      <td>Opportunity OP0023 ($24,400)</td></tr><tr><td><b>L02667</b> <span class="muted">Cameron Keller</span></td>
+      <td>Clearview Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$10,200</b></td>
+      <td class="num">2026-03-14</td>
+      <td class="num">2026-03-20</td>
+      <td>B01 / A05</td>
+      <td>Opportunity OP0056 ($21,800)</td></tr><tr><td><b>L03006</b> <span class="muted">Morgan Delgado</span></td>
+      <td>Keystone Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$9,900</b></td>
+      <td class="num">2026-04-09</td>
+      <td class="num">2026-04-14</td>
+      <td>B01 / A03</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03040</b> <span class="muted">Hayden Tran</span></td>
+      <td>Silverline Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$9,700</b></td>
+      <td class="num">2026-04-20</td>
+      <td class="num">2026-04-25</td>
+      <td>B01 / A03</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L05911</b> <span class="muted">Jesse Ellery</span></td>
+      <td>Redrock Financial <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$9,700</b></td>
+      <td class="num">2026-10-02</td>
+      <td class="num">2026-10-09</td>
+      <td>B01 / A04</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L00659</b> <span class="muted">Riley Zeller</span></td>
+      <td>Northpeak Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$9,600</b></td>
+      <td class="num">2026-03-25</td>
+      <td class="num">2026-03-27</td>
+      <td>B03 / A02</td>
+      <td>Opportunity OP0027 ($27,800)</td></tr><tr><td><b>L05431</b> <span class="muted">Logan Dunn</span></td>
+      <td>Copperleaf Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$9,300</b></td>
+      <td class="num">2026-07-09</td>
+      <td class="num">2026-07-12</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05644</b> <span class="muted">Hayden Oakes</span></td>
+      <td>Cedar Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$9,300</b></td>
+      <td class="num">2026-07-12</td>
+      <td class="num">2026-07-18</td>
+      <td>B03 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05937</b> <span class="muted">Jordan Shah</span></td>
+      <td>Riverbend Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$8,800</b></td>
+      <td class="num">2026-10-08</td>
+      <td class="num">2026-10-09</td>
+      <td>B01 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02802</b> <span class="muted">Shawn Young</span></td>
+      <td>Copperleaf Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$8,700</b></td>
+      <td class="num">2026-04-16</td>
+      <td class="num">2026-04-21</td>
+      <td>B02 / A02</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03399</b> <span class="muted">Reese Shah</span></td>
+      <td>Pinecrest Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$8,600</b></td>
+      <td class="num">2026-05-12</td>
+      <td class="num">2026-05-15</td>
+      <td>B03 / A03</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03319</b> <span class="muted">Shawn Vance</span></td>
+      <td>Bluewater Health <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$7,900</b></td>
+      <td class="num">2026-05-03</td>
+      <td class="num">2026-05-07</td>
+      <td>B02 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02718</b> <span class="muted">Emerson Tran</span></td>
+      <td>Westfield Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$7,800</b></td>
+      <td class="num">2026-04-08</td>
+      <td class="num">2026-04-13</td>
+      <td>B03 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02862</b> <span class="muted">Morgan Reyes</span></td>
+      <td>Riverbend Systems <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$6,700</b></td>
+      <td class="num">2026-04-21</td>
+      <td class="num">2026-04-25</td>
+      <td>B05 / A06</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05558</b> <span class="muted">Sam Whitley</span></td>
+      <td>Lakeshore Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$6,200</b></td>
+      <td class="num">2026-07-05</td>
+      <td class="num">2026-07-11</td>
+      <td>B01 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00019</b> <span class="muted">Noel Delgado</span></td>
+      <td>Pinecrest Financial <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$5,900</b></td>
+      <td class="num">2026-03-26</td>
+      <td class="num">2026-03-30</td>
+      <td>B01 / A03</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L04990</b> <span class="muted">Lee Novak</span></td>
+      <td>Highland Freight <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$5,400</b></td>
+      <td class="num">2026-06-07</td>
+      <td class="num">2026-06-08</td>
+      <td>B05 / A07</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05791</b> <span class="muted">Quinn Barlow</span></td>
+      <td>Summit Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$5,400</b></td>
+      <td class="num">2026-10-01</td>
+      <td class="num">2026-10-04</td>
+      <td>B02 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05657</b> <span class="muted">Toni Kemp</span></td>
+      <td>Northpeak Health <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$4,300</b></td>
+      <td class="num">2026-07-08</td>
+      <td class="num">2026-07-14</td>
+      <td>B02 / A04</td>
+      <td>Closed - BDR disqualified</td></tr></tbody></table></div></details><details class="block"><summary>Need more discovery <span class="muted">(32 leads)</span></summary>
+      <div class="scroll"><table class="inner"><thead><tr><th>Lead</th><th>Company</th>
+      <th class="num">Est. value</th><th class="num">Sent to sales</th><th class="num">Sent back</th>
+      <th>BDR / sales rep</th><th>What happened next</th></tr></thead>
+      <tbody><tr><td><b>L05064</b> <span class="muted">Morgan Ivers</span></td>
+      <td>Redrock Logistics <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$174,200</b></td>
+      <td class="num">2026-06-10</td>
+      <td class="num">2026-06-14</td>
+      <td>B05 / A08</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L01065</b> <span class="muted">Morgan Crane</span></td>
+      <td>Copperleaf Retail <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$98,400</b></td>
+      <td class="num">2026-03-02</td>
+      <td class="num">2026-03-04</td>
+      <td>B02 / A03</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L00952</b> <span class="muted">Cameron Joyce</span></td>
+      <td>Oakridge Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$88,800</b></td>
+      <td class="num">2026-04-04</td>
+      <td class="num">2026-04-10</td>
+      <td>B03 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02983</b> <span class="muted">Parker Ivers</span></td>
+      <td>Redrock Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$71,700</b></td>
+      <td class="num">2026-04-08</td>
+      <td class="num">2026-04-13</td>
+      <td>B03 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03257</b> <span class="muted">Dakota Crane</span></td>
+      <td>Copperleaf Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$68,600</b></td>
+      <td class="num">2026-05-09</td>
+      <td class="num">2026-05-15</td>
+      <td>B01 / A05</td>
+      <td>Resubmitted at $68,600</td></tr><tr><td><b>L05793</b> <span class="muted">Hayden Jensen</span></td>
+      <td>Bluewater Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$55,400</b></td>
+      <td class="num">2026-09-26</td>
+      <td class="num">2026-09-28</td>
+      <td>B01 / A03</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L00896</b> <span class="muted">Hayden Pace</span></td>
+      <td>Harbor Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$54,500</b></td>
+      <td class="num">2026-03-23</td>
+      <td class="num">2026-03-30</td>
+      <td>B02 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03087</b> <span class="muted">Jordan Quill</span></td>
+      <td>Westfield Energy <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$52,000</b></td>
+      <td class="num">2026-04-04</td>
+      <td class="num">2026-04-08</td>
+      <td>B04 / A08</td>
+      <td>Opportunity OP0069 ($51,500)</td></tr><tr><td><b>L05645</b> <span class="muted">Sam Gibbs</span></td>
+      <td>Bluewater Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$50,500</b></td>
+      <td class="num">2026-07-11</td>
+      <td class="num">2026-07-18</td>
+      <td>B01 / A03</td>
+      <td>Opportunity OP0173 ($55,700)</td></tr><tr><td><b>L02974</b> <span class="muted">Jesse Reyes</span></td>
+      <td>Highland Foods <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$49,800</b></td>
+      <td class="num">2026-04-18</td>
+      <td class="num">2026-04-23</td>
+      <td>B05 / A08</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L05435</b> <span class="muted">Parker Dunn</span></td>
+      <td>Keystone Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$48,500</b></td>
+      <td class="num">2026-07-09</td>
+      <td class="num">2026-07-16</td>
+      <td>B01 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L01760</b> <span class="muted">Toni Rhodes</span></td>
+      <td>Cedar Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$45,900</b></td>
+      <td class="num">2026-03-19</td>
+      <td class="num">2026-03-20</td>
+      <td>B03 / A04</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L02876</b> <span class="muted">Ellis Foster</span></td>
+      <td>Highland Media <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$45,800</b></td>
+      <td class="num">2026-04-16</td>
+      <td class="num">2026-04-21</td>
+      <td>B05 / A06</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06016</b> <span class="muted">Marley Anders</span></td>
+      <td>Northpeak Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$41,900</b></td>
+      <td class="num">2026-10-05</td>
+      <td class="num">2026-10-11</td>
+      <td>B02 / A03</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03253</b> <span class="muted">Cameron Reyes</span></td>
+      <td>Silverline Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$40,200</b></td>
+      <td class="num">2026-05-16</td>
+      <td class="num">2026-05-22</td>
+      <td>B03 / A02</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L02721</b> <span class="muted">Kai Young</span></td>
+      <td>Stonegate Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$39,600</b></td>
+      <td class="num">2026-03-31</td>
+      <td class="num">2026-04-07</td>
+      <td>B01 / A05</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L05310</b> <span class="muted">Jordan Dunn</span></td>
+      <td>Ironwood Freight <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$39,400</b></td>
+      <td class="num">2026-06-16</td>
+      <td class="num">2026-06-21</td>
+      <td>B04 / A08</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L06205</b> <span class="muted">Rowan Quill</span></td>
+      <td>Highland Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$38,200</b></td>
+      <td class="num">2026-10-06</td>
+      <td class="num">2026-10-10</td>
+      <td>B01 / A05</td>
+      <td>Resubmitted at $38,200</td></tr><tr><td><b>L06205</b> <span class="muted">Rowan Quill</span></td>
+      <td>Highland Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$38,200</b></td>
+      <td class="num">2026-10-14</td>
+      <td class="num">2026-10-16</td>
+      <td>B01 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05799</b> <span class="muted">Kendall Moss</span></td>
+      <td>Oakridge Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$34,300</b></td>
+      <td class="num">2026-09-30</td>
+      <td class="num">2026-10-07</td>
+      <td>B02 / A05</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L05602</b> <span class="muted">Ellis Ewing</span></td>
+      <td>Keystone Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$31,400</b></td>
+      <td class="num">2026-07-06</td>
+      <td class="num">2026-07-12</td>
+      <td>B03 / A05</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L00055</b> <span class="muted">Kendall Dunn</span></td>
+      <td>Oakridge Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$30,800</b></td>
+      <td class="num">2026-03-29</td>
+      <td class="num">2026-04-01</td>
+      <td>B03 / A02</td>
+      <td>Resubmitted at $30,800</td></tr><tr><td><b>L00055</b> <span class="muted">Kendall Dunn</span></td>
+      <td>Oakridge Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$30,800</b></td>
+      <td class="num">2026-04-05</td>
+      <td class="num">2026-04-08</td>
+      <td>B03 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L04171</b> <span class="muted">Logan Whitley</span></td>
+      <td>Granite Labs <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$30,700</b></td>
+      <td class="num">2026-06-08</td>
+      <td class="num">2026-06-15</td>
+      <td>B05 / A07</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L06111</b> <span class="muted">Alex Hollis</span></td>
+      <td>Copperleaf Labs <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$28,300</b></td>
+      <td class="num">2026-10-04</td>
+      <td class="num">2026-10-05</td>
+      <td>B02 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03083</b> <span class="muted">Charlie Pace</span></td>
+      <td>Oakridge Media <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$26,700</b></td>
+      <td class="num">2026-04-19</td>
+      <td class="num">2026-04-24</td>
+      <td>B04 / A08</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L00505</b> <span class="muted">Parker Young</span></td>
+      <td>Oakridge Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$25,700</b></td>
+      <td class="num">2026-03-12</td>
+      <td class="num">2026-03-14</td>
+      <td>B01 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02655</b> <span class="muted">Noel Joyce</span></td>
+      <td>Clearview Retail <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$25,700</b></td>
+      <td class="num">2026-03-17</td>
+      <td class="num">2026-03-23</td>
+      <td>B03 / A05</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L04088</b> <span class="muted">Taylor Novak</span></td>
+      <td>Redrock Freight <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$24,100</b></td>
+      <td class="num">2026-06-01</td>
+      <td class="num">2026-06-02</td>
+      <td>B05 / A06</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06382</b> <span class="muted">Jesse Moss</span></td>
+      <td>Keystone Labs <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$24,000</b></td>
+      <td class="num">2026-11-20</td>
+      <td class="num">2026-11-21</td>
+      <td>B01 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L05514</b> <span class="muted">Jordan Irving</span></td>
+      <td>Redrock Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$22,800</b></td>
+      <td class="num">2026-07-24</td>
+      <td class="num">2026-07-29</td>
+      <td>B01 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05726</b> <span class="muted">Sam Oakes</span></td>
+      <td>Northpeak Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$16,200</b></td>
+      <td class="num">2026-07-08</td>
+      <td class="num">2026-07-14</td>
+      <td>B02 / A03</td>
+      <td>Closed - BDR disqualified</td></tr></tbody></table></div></details><details class="block"><summary>Not decision maker <span class="muted">(22 leads)</span></summary>
+      <div class="scroll"><table class="inner"><thead><tr><th>Lead</th><th>Company</th>
+      <th class="num">Est. value</th><th class="num">Sent to sales</th><th class="num">Sent back</th>
+      <th>BDR / sales rep</th><th>What happened next</th></tr></thead>
+      <tbody><tr><td><b>L03103</b> <span class="muted">Casey Wolfe</span></td>
+      <td>Northpeak Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$137,500</b></td>
+      <td class="num">2026-04-14</td>
+      <td class="num">2026-04-15</td>
+      <td>B02 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02781</b> <span class="muted">Kai Mercer</span></td>
+      <td>Silverline Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$119,600</b></td>
+      <td class="num">2026-04-01</td>
+      <td class="num">2026-04-06</td>
+      <td>B02 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06115</b> <span class="muted">Lee Ellery</span></td>
+      <td>Bluewater Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$116,500</b></td>
+      <td class="num">2026-10-02</td>
+      <td class="num">2026-10-08</td>
+      <td>B01 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05714</b> <span class="muted">Finley Kemp</span></td>
+      <td>Lakeshore Labs <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$61,200</b></td>
+      <td class="num">2026-07-07</td>
+      <td class="num">2026-07-09</td>
+      <td>B02 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L05427</b> <span class="muted">Hayden Crane</span></td>
+      <td>Redrock Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$60,200</b></td>
+      <td class="num">2026-07-11</td>
+      <td class="num">2026-07-18</td>
+      <td>B02 / A02</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L06198</b> <span class="muted">Avery Novak</span></td>
+      <td>Summit Retail <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$50,500</b></td>
+      <td class="num">2026-10-02</td>
+      <td class="num">2026-10-07</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L01488</b> <span class="muted">Dakota Joyce</span></td>
+      <td>Northpeak Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$49,500</b></td>
+      <td class="num">2026-03-16</td>
+      <td class="num">2026-03-18</td>
+      <td>B02 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L06179</b> <span class="muted">Drew Pace</span></td>
+      <td>Lakeshore Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$47,700</b></td>
+      <td class="num">2026-10-02</td>
+      <td class="num">2026-10-03</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02221</b> <span class="muted">Hayden Brooks</span></td>
+      <td>Highland Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$40,600</b></td>
+      <td class="num">2026-03-08</td>
+      <td class="num">2026-03-10</td>
+      <td>B01 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05708</b> <span class="muted">Kendall Ewing</span></td>
+      <td>Pinecrest Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$36,800</b></td>
+      <td class="num">2026-07-02</td>
+      <td class="num">2026-07-06</td>
+      <td>B02 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L01975</b> <span class="muted">Noel Novak</span></td>
+      <td>Highland Retail <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$36,500</b></td>
+      <td class="num">2026-03-17</td>
+      <td class="num">2026-03-23</td>
+      <td>B01 / A04</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L02688</b> <span class="muted">Harper Holt</span></td>
+      <td>Clearview Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$34,900</b></td>
+      <td class="num">2026-03-28</td>
+      <td class="num">2026-04-01</td>
+      <td>B03 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06067</b> <span class="muted">Shawn Novak</span></td>
+      <td>Lakeshore Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$34,900</b></td>
+      <td class="num">2026-09-28</td>
+      <td class="num">2026-10-04</td>
+      <td>B03 / A04</td>
+      <td>Opportunity OP0243 ($40,000)</td></tr><tr><td><b>L06352</b> <span class="muted">Emerson Ortiz</span></td>
+      <td>Clearview Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$33,400</b></td>
+      <td class="num">2026-09-30</td>
+      <td class="num">2026-10-03</td>
+      <td>B01 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00055</b> <span class="muted">Kendall Dunn</span></td>
+      <td>Oakridge Builders <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$30,800</b></td>
+      <td class="num">2026-03-24</td>
+      <td class="num">2026-03-25</td>
+      <td>B03 / A02</td>
+      <td>Resubmitted at $30,800</td></tr><tr><td><b>L05712</b> <span class="muted">Quinn Tran</span></td>
+      <td>Brightpath Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$28,800</b></td>
+      <td class="num">2026-07-17</td>
+      <td class="num">2026-07-23</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06103</b> <span class="muted">Jordan Wolfe</span></td>
+      <td>Highland Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$26,300</b></td>
+      <td class="num">2026-10-01</td>
+      <td class="num">2026-10-05</td>
+      <td>B02 / A01</td>
+      <td>Opportunity OP0247 ($31,600)</td></tr><tr><td><b>L04729</b> <span class="muted">Parker Whitley</span></td>
+      <td>Stonegate Foods <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$24,400</b></td>
+      <td class="num">2026-06-13</td>
+      <td class="num">2026-06-18</td>
+      <td>B04 / A07</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L04604</b> <span class="muted">Shawn Ivers</span></td>
+      <td>Riverbend Foods <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$24,300</b></td>
+      <td class="num">2026-06-20</td>
+      <td class="num">2026-06-27</td>
+      <td>B04 / A06</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L04719</b> <span class="muted">Skyler Calder</span></td>
+      <td>Bluewater Health <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$20,600</b></td>
+      <td class="num">2026-06-09</td>
+      <td class="num">2026-06-11</td>
+      <td>B05 / A07</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L00216</b> <span class="muted">Riley Zeller</span></td>
+      <td>Summit Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$14,900</b></td>
+      <td class="num">2026-03-25</td>
+      <td class="num">2026-04-01</td>
+      <td>B01 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L04376</b> <span class="muted">Quinn Anders</span></td>
+      <td>Riverbend Logistics <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$11,200</b></td>
+      <td class="num">2026-06-15</td>
+      <td class="num">2026-06-18</td>
+      <td>B04 / A08</td>
+      <td>Not re-worked by BDR yet</td></tr></tbody></table></div></details><details class="block"><summary>No budget this year <span class="muted">(22 leads)</span></summary>
+      <div class="scroll"><table class="inner"><thead><tr><th>Lead</th><th>Company</th>
+      <th class="num">Est. value</th><th class="num">Sent to sales</th><th class="num">Sent back</th>
+      <th>BDR / sales rep</th><th>What happened next</th></tr></thead>
+      <tbody><tr><td><b>L00952</b> <span class="muted">Cameron Joyce</span></td>
+      <td>Oakridge Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$88,800</b></td>
+      <td class="num">2026-03-23</td>
+      <td class="num">2026-03-30</td>
+      <td>B03 / A02</td>
+      <td>Resubmitted at $88,800</td></tr><tr><td><b>L01130</b> <span class="muted">Peyton Tran</span></td>
+      <td>Brightpath Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$85,400</b></td>
+      <td class="num">2026-03-02</td>
+      <td class="num">2026-03-04</td>
+      <td>B03 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02800</b> <span class="muted">Sawyer Kemp</span></td>
+      <td>Highland Health <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$83,700</b></td>
+      <td class="num">2026-04-06</td>
+      <td class="num">2026-04-08</td>
+      <td>B04 / A07</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05421</b> <span class="muted">Shawn Gibbs</span></td>
+      <td>Granite Retail <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$75,000</b></td>
+      <td class="num">2026-07-13</td>
+      <td class="num">2026-07-15</td>
+      <td>B01 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L04073</b> <span class="muted">Marley Calder</span></td>
+      <td>Clearview Retail <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$69,700</b></td>
+      <td class="num">2026-06-18</td>
+      <td class="num">2026-06-21</td>
+      <td>B05 / A06</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03257</b> <span class="muted">Dakota Crane</span></td>
+      <td>Copperleaf Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$68,600</b></td>
+      <td class="num">2026-05-23</td>
+      <td class="num">2026-05-24</td>
+      <td>B01 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05383</b> <span class="muted">Charlie Ivers</span></td>
+      <td>Copperleaf Financial <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$64,300</b></td>
+      <td class="num">2026-07-11</td>
+      <td class="num">2026-07-15</td>
+      <td>B01 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05738</b> <span class="muted">Emerson Nash</span></td>
+      <td>Pinecrest Financial <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$56,500</b></td>
+      <td class="num">2026-09-29</td>
+      <td class="num">2026-10-01</td>
+      <td>B04 / A08</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03384</b> <span class="muted">Marley Young</span></td>
+      <td>Westfield Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$56,200</b></td>
+      <td class="num">2026-05-04</td>
+      <td class="num">2026-05-08</td>
+      <td>B01 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L10527</b> <span class="muted">Quinn Whitley</span></td>
+      <td>Bluewater Financial <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$52,100</b></td>
+      <td class="num">2026-11-21</td>
+      <td class="num">2026-11-26</td>
+      <td>B02 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03063</b> <span class="muted">Riley Delgado</span></td>
+      <td>Redrock Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$49,300</b></td>
+      <td class="num">2026-04-12</td>
+      <td class="num">2026-04-18</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00716</b> <span class="muted">Quinn Anders</span></td>
+      <td>Oakridge Health <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$46,100</b></td>
+      <td class="num">2026-03-20</td>
+      <td class="num">2026-03-24</td>
+      <td>B02 / A03</td>
+      <td>Opportunity OP0029 ($48,800)</td></tr><tr><td><b>L05982</b> <span class="muted">Shawn Barlow</span></td>
+      <td>Highland Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$45,000</b></td>
+      <td class="num">2026-10-15</td>
+      <td class="num">2026-10-16</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03404</b> <span class="muted">Toni Tolan</span></td>
+      <td>Bluewater Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$40,500</b></td>
+      <td class="num">2026-05-11</td>
+      <td class="num">2026-05-13</td>
+      <td>B02 / A04</td>
+      <td>Opportunity OP0112 ($37,100)</td></tr><tr><td><b>L03955</b> <span class="muted">Jordan Young</span></td>
+      <td>Stonegate Builders <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$39,100</b></td>
+      <td class="num">2026-06-06</td>
+      <td class="num">2026-06-11</td>
+      <td>B05 / A06</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03004</b> <span class="muted">Robin Brooks</span></td>
+      <td>Ironwood Health <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$27,900</b></td>
+      <td class="num">2026-04-05</td>
+      <td class="num">2026-04-07</td>
+      <td>B01 / A05</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L05757</b> <span class="muted">Jordan Whitley</span></td>
+      <td>Keystone Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$27,800</b></td>
+      <td class="num">2026-10-14</td>
+      <td class="num">2026-10-21</td>
+      <td>B02 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L06225</b> <span class="muted">Jordan Ortiz</span></td>
+      <td>Northpeak Health <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$26,600</b></td>
+      <td class="num">2026-10-04</td>
+      <td class="num">2026-10-11</td>
+      <td>B03 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05525</b> <span class="muted">Shawn Sutter</span></td>
+      <td>Westfield Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$24,500</b></td>
+      <td class="num">2026-07-10</td>
+      <td class="num">2026-07-13</td>
+      <td>B01 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06247</b> <span class="muted">Avery Dunn</span></td>
+      <td>Copperleaf Builders <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$23,300</b></td>
+      <td class="num">2026-10-04</td>
+      <td class="num">2026-10-11</td>
+      <td>B05 / A07</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06568</b> <span class="muted">Cameron Delgado</span></td>
+      <td>Cedar Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$22,700</b></td>
+      <td class="num">2026-11-22</td>
+      <td class="num">2026-11-27</td>
+      <td>B01 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L01952</b> <span class="muted">Drew Barlow</span></td>
+      <td>Oakridge Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$21,600</b></td>
+      <td class="num">2026-03-19</td>
+      <td class="num">2026-03-22</td>
+      <td>B03 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr></tbody></table></div></details><details class="block"><summary>Timing - revisit next quarter <span class="muted">(21 leads)</span></summary>
+      <div class="scroll"><table class="inner"><thead><tr><th>Lead</th><th>Company</th>
+      <th class="num">Est. value</th><th class="num">Sent to sales</th><th class="num">Sent back</th>
+      <th>BDR / sales rep</th><th>What happened next</th></tr></thead>
+      <tbody><tr><td><b>L01212</b> <span class="muted">Dakota Ellery</span></td>
+      <td>Pinecrest Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$99,700</b></td>
+      <td class="num">2026-03-21</td>
+      <td class="num">2026-03-24</td>
+      <td>B02 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03114</b> <span class="muted">Avery Nash</span></td>
+      <td>Westfield Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$87,700</b></td>
+      <td class="num">2026-04-11</td>
+      <td class="num">2026-04-18</td>
+      <td>B03 / A03</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L05959</b> <span class="muted">Hayden Reyes</span></td>
+      <td>Stonegate Financial <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$83,100</b></td>
+      <td class="num">2026-10-04</td>
+      <td class="num">2026-10-08</td>
+      <td>B03 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02936</b> <span class="muted">Jesse Oakes</span></td>
+      <td>Westfield Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$77,900</b></td>
+      <td class="num">2026-04-08</td>
+      <td class="num">2026-04-12</td>
+      <td>B01 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05720</b> <span class="muted">Morgan Delgado</span></td>
+      <td>Riverbend Financial <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$73,400</b></td>
+      <td class="num">2026-07-16</td>
+      <td class="num">2026-07-20</td>
+      <td>B03 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00701</b> <span class="muted">Peyton Mercer</span></td>
+      <td>Silverline Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$67,100</b></td>
+      <td class="num">2026-03-13</td>
+      <td class="num">2026-03-18</td>
+      <td>B02 / A02</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L04503</b> <span class="muted">Ellis Mercer</span></td>
+      <td>Cedar Systems <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$59,400</b></td>
+      <td class="num">2026-06-13</td>
+      <td class="num">2026-06-20</td>
+      <td>B04 / A06</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03382</b> <span class="muted">Morgan Ellery</span></td>
+      <td>Summit Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$55,300</b></td>
+      <td class="num">2026-05-03</td>
+      <td class="num">2026-05-05</td>
+      <td>B03 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L04497</b> <span class="muted">Casey Calder</span></td>
+      <td>Keystone Health <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$54,800</b></td>
+      <td class="num">2026-06-06</td>
+      <td class="num">2026-06-11</td>
+      <td>B04 / A07</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L03379</b> <span class="muted">Emerson Rhodes</span></td>
+      <td>Redrock Labs <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$47,500</b></td>
+      <td class="num">2026-05-05</td>
+      <td class="num">2026-05-09</td>
+      <td>B02 / A02</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L04178</b> <span class="muted">Reese Tran</span></td>
+      <td>Redrock Health <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$42,900</b></td>
+      <td class="num">2026-06-08</td>
+      <td class="num">2026-06-14</td>
+      <td>B05 / A06</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00588</b> <span class="muted">Emerson Novak</span></td>
+      <td>Keystone Labs <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$42,400</b></td>
+      <td class="num">2026-03-06</td>
+      <td class="num">2026-03-11</td>
+      <td>B01 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L05987</b> <span class="muted">Kai Ortiz</span></td>
+      <td>Keystone Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$42,200</b></td>
+      <td class="num">2026-10-01</td>
+      <td class="num">2026-10-06</td>
+      <td>B03 / A04</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02947</b> <span class="muted">Dakota Jensen</span></td>
+      <td>Northpeak Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$42,100</b></td>
+      <td class="num">2026-04-09</td>
+      <td class="num">2026-04-13</td>
+      <td>B03 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L06350</b> <span class="muted">Taylor Dunn</span></td>
+      <td>Ironwood Media <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$41,200</b></td>
+      <td class="num">2026-10-06</td>
+      <td class="num">2026-10-10</td>
+      <td>B04 / A07</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02882</b> <span class="muted">Rowan Whitley</span></td>
+      <td>Riverbend Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$40,700</b></td>
+      <td class="num">2026-04-10</td>
+      <td class="num">2026-04-16</td>
+      <td>B02 / A02</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L04339</b> <span class="muted">Robin Pace</span></td>
+      <td>Highland Builders <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$39,700</b></td>
+      <td class="num">2026-06-10</td>
+      <td class="num">2026-06-15</td>
+      <td>B05 / A06</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03067</b> <span class="muted">Peyton Kemp</span></td>
+      <td>Riverbend Manufacturing <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$31,800</b></td>
+      <td class="num">2026-04-13</td>
+      <td class="num">2026-04-16</td>
+      <td>B04 / A07</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L04574</b> <span class="muted">Avery Gibbs</span></td>
+      <td>Harbor Media <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$31,600</b></td>
+      <td class="num">2026-06-09</td>
+      <td class="num">2026-06-10</td>
+      <td>B05 / A08</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00101</b> <span class="muted">Hayden Barlow</span></td>
+      <td>Ironwood Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$27,200</b></td>
+      <td class="num">2026-03-26</td>
+      <td class="num">2026-04-01</td>
+      <td>B03 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02504</b> <span class="muted">Emerson Jensen</span></td>
+      <td>Northpeak Retail <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$22,600</b></td>
+      <td class="num">2026-03-11</td>
+      <td class="num">2026-03-16</td>
+      <td>B03 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr></tbody></table></div></details><details class="block"><summary>Already a customer <span class="muted">(21 leads)</span></summary>
+      <div class="scroll"><table class="inner"><thead><tr><th>Lead</th><th>Company</th>
+      <th class="num">Est. value</th><th class="num">Sent to sales</th><th class="num">Sent back</th>
+      <th>BDR / sales rep</th><th>What happened next</th></tr></thead>
+      <tbody><tr><td><b>L02991</b> <span class="muted">Jordan Tolan</span></td>
+      <td>Clearview Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$157,700</b></td>
+      <td class="num">2026-04-14</td>
+      <td class="num">2026-04-20</td>
+      <td>B03 / A01</td>
+      <td>Opportunity OP0083 ($177,200)</td></tr><tr><td><b>L05665</b> <span class="muted">Morgan Sutter</span></td>
+      <td>Keystone Logistics <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$149,000</b></td>
+      <td class="num">2026-07-14</td>
+      <td class="num">2026-07-15</td>
+      <td>B02 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02717</b> <span class="muted">Emerson Mercer</span></td>
+      <td>Pinecrest Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$147,900</b></td>
+      <td class="num">2026-04-01</td>
+      <td class="num">2026-04-08</td>
+      <td>B03 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02922</b> <span class="muted">Logan Shah</span></td>
+      <td>Ironwood Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$121,800</b></td>
+      <td class="num">2026-04-04</td>
+      <td class="num">2026-04-09</td>
+      <td>B02 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06236</b> <span class="muted">Toni Whitley</span></td>
+      <td>Redrock Labs <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$119,900</b></td>
+      <td class="num">2026-10-07</td>
+      <td class="num">2026-10-08</td>
+      <td>B02 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L06005</b> <span class="muted">Dakota Ortiz</span></td>
+      <td>Silverline Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$99,000</b></td>
+      <td class="num">2026-10-09</td>
+      <td class="num">2026-10-12</td>
+      <td>B02 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L06050</b> <span class="muted">Kai Jensen</span></td>
+      <td>Summit Foods <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$67,700</b></td>
+      <td class="num">2026-10-03</td>
+      <td class="num">2026-10-09</td>
+      <td>B04 / A07</td>
+      <td>Opportunity OP0240 ($63,500)</td></tr><tr><td><b>L05940</b> <span class="muted">Kendall Ortiz</span></td>
+      <td>Redrock Foods <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$67,000</b></td>
+      <td class="num">2026-10-06</td>
+      <td class="num">2026-10-13</td>
+      <td>B01 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02787</b> <span class="muted">Cameron Young</span></td>
+      <td>Summit Energy <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$52,900</b></td>
+      <td class="num">2026-04-10</td>
+      <td class="num">2026-04-16</td>
+      <td>B02 / A01</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L04066</b> <span class="muted">Sawyer Ortiz</span></td>
+      <td>Silverline Media <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$50,900</b></td>
+      <td class="num">2026-06-10</td>
+      <td class="num">2026-06-14</td>
+      <td>B04 / A08</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03933</b> <span class="muted">Quinn Jensen</span></td>
+      <td>Pinecrest Manufacturing <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$37,600</b></td>
+      <td class="num">2026-06-04</td>
+      <td class="num">2026-06-11</td>
+      <td>B05 / A08</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03042</b> <span class="muted">Rowan Reyes</span></td>
+      <td>Brightpath Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$37,500</b></td>
+      <td class="num">2026-04-14</td>
+      <td class="num">2026-04-18</td>
+      <td>B01 / A04</td>
+      <td>Closed - BDR disqualified</td></tr><tr><td><b>L00309</b> <span class="muted">Peyton Pruitt</span></td>
+      <td>Redrock Health <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$32,700</b></td>
+      <td class="num">2026-03-18</td>
+      <td class="num">2026-03-25</td>
+      <td>B03 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00505</b> <span class="muted">Parker Young</span></td>
+      <td>Oakridge Systems <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$25,700</b></td>
+      <td class="num">2026-03-03</td>
+      <td class="num">2026-03-07</td>
+      <td>B01 / A01</td>
+      <td>Resubmitted at $25,700</td></tr><tr><td><b>L06247</b> <span class="muted">Avery Dunn</span></td>
+      <td>Copperleaf Builders <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$23,300</b></td>
+      <td class="num">2026-09-26</td>
+      <td class="num">2026-10-01</td>
+      <td>B05 / A06</td>
+      <td>Resubmitted at $23,300</td></tr><tr><td><b>L00982</b> <span class="muted">Taylor Tolan</span></td>
+      <td>Stonegate Retail <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$23,100</b></td>
+      <td class="num">2026-03-17</td>
+      <td class="num">2026-03-22</td>
+      <td>B03 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L03238</b> <span class="muted">Rowan Crane</span></td>
+      <td>Riverbend Freight <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$22,400</b></td>
+      <td class="num">2026-05-09</td>
+      <td class="num">2026-05-12</td>
+      <td>B03 / A05</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02890</b> <span class="muted">Casey Crane</span></td>
+      <td>Riverbend Foods <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$22,000</b></td>
+      <td class="num">2026-04-15</td>
+      <td class="num">2026-04-20</td>
+      <td>B05 / A08</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L06147</b> <span class="muted">Hayden Ellery</span></td>
+      <td>Oakridge Media <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$20,900</b></td>
+      <td class="num">2026-10-09</td>
+      <td class="num">2026-10-14</td>
+      <td>B02 / A01</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L00243</b> <span class="muted">Rowan Kemp</span></td>
+      <td>Redrock Manufacturing <span class="muted">&middot; AMER</span></td>
+      <td class="num"><b>$20,300</b></td>
+      <td class="num">2026-03-19</td>
+      <td class="num">2026-03-26</td>
+      <td>B02 / A03</td>
+      <td>Not re-worked by BDR yet</td></tr><tr><td><b>L02984</b> <span class="muted">Kendall Novak</span></td>
+      <td>Stonegate Foods <span class="muted">&middot; EMEA</span></td>
+      <td class="num"><b>$13,400</b></td>
+      <td class="num">2026-04-04</td>
+      <td class="num">2026-04-09</td>
+      <td>B04 / A08</td>
+      <td>Resubmitted at $13,400</td></tr></tbody></table></div></details>
+
+  <h2>Team performance</h2>
+  <p class="muted">Estimated value is the BDR's deal estimate when a lead is sent to sales. Opps and opp
+  value are the opportunities that came from the leads each person passed on, at today's amounts.</p>
+  <h3>SDR team</h3><div class="scroll"><table><thead><tr><th class="">SDR</th><th class="num">Leads called</th><th class="num">Passed to BDR</th><th class="num">Pass rate</th><th class="num">Est. value passed to BDR*</th><th class="num">Opps</th><th class="num">Opp value</th></tr></thead><tbody><tr><td><b>S01</b> <span class='muted'>Avery Vance &middot; AMER</span></td><td class="num">1,474</td><td class="num">142</td><td class="num">9.6%</td><td class="num">$3.4M</td><td class="num">51</td><td class="num">$2.3M</td></tr><tr><td><b>S02</b> <span class='muted'>Shawn Joyce &middot; AMER</span></td><td class="num">1,503</td><td class="num">164</td><td class="num">10.9%</td><td class="num">$3.9M</td><td class="num">45</td><td class="num">$2.3M</td></tr><tr><td><b>S03</b> <span class='muted'>Jamie Oakes &middot; AMER</span></td><td class="num">1,575</td><td class="num">167</td><td class="num">10.6%</td><td class="num">$4.1M</td><td class="num">46</td><td class="num">$2.6M</td></tr><tr><td><b>S04</b> <span class='muted'>Marley Delgado &middot; AMER</span></td><td class="num">1,501</td><td class="num">174</td><td class="num">11.6%</td><td class="num">$3.7M</td><td class="num">54</td><td class="num">$2.9M</td></tr><tr><td><b>S05</b> <span class='muted'>Ellis Quill &middot; EMEA</span></td><td class="num">1,006</td><td class="num">102</td><td class="num">10.1%</td><td class="num">$3.0M</td><td class="num">38</td><td class="num">$2.2M</td></tr><tr><td><b>S06</b> <span class='muted'>Peyton Yates &middot; EMEA</span></td><td class="num">1,023</td><td class="num">77</td><td class="num">7.5%</td><td class="num">$1.7M</td><td class="num">24</td><td class="num">$1.2M</td></tr></tbody></table></div>
+  <p class="muted small">* Only leads that later reached sales have an estimate.</p>
+  <h3>BDR team</h3><div class="scroll"><table><thead><tr><th class="">BDR</th><th class="num">Leads worked</th><th class="num">Sent to sales</th><th class="num">Send rate</th><th class="num">Est. value sent to sales</th><th class="num">Opps</th><th class="num">Opp value</th></tr></thead><tbody><tr><td><b>B01</b> <span class='muted'>Marley Ivers &middot; AMER</span></td><td class="num">214</td><td class="num">125</td><td class="num">58.4%</td><td class="num">$5.5M</td><td class="num">72</td><td class="num">$4.0M</td></tr><tr><td><b>B02</b> <span class='muted'>Robin Pruitt &middot; AMER</span></td><td class="num">187</td><td class="num">103</td><td class="num">55.1%</td><td class="num">$4.9M</td><td class="num">61</td><td class="num">$3.1M</td></tr><tr><td><b>B03</b> <span class='muted'>Alex Reyes &middot; AMER</span></td><td class="num">214</td><td class="num">104</td><td class="num">48.6%</td><td class="num">$4.7M</td><td class="num">62</td><td class="num">$3.0M</td></tr><tr><td><b>B04</b> <span class='muted'>Harper Joyce &middot; EMEA</span></td><td class="num">83</td><td class="num">45</td><td class="num">54.2%</td><td class="num">$1.7M</td><td class="num">26</td><td class="num">$1.1M</td></tr><tr><td><b>B05</b> <span class='muted'>Casey Whitley &middot; EMEA</span></td><td class="num">96</td><td class="num">59</td><td class="num">61.5%</td><td class="num">$2.9M</td><td class="num">36</td><td class="num">$2.3M</td></tr></tbody></table></div>
+  <h3>Sales review</h3><div class="scroll"><table><thead><tr><th class="">Sales rep</th><th class="num">Reviews</th><th class="num">Accepted</th><th class="num">Median days to review</th><th class="num">Est. value accepted</th><th class="num">Opps</th><th class="num">Opp value</th></tr></thead><tbody><tr><td><b>A01</b> <span class='muted'>Riley Hollis &middot; AMER</span></td><td class="num">66</td><td class="num">50.0%</td><td class="num">4</td><td class="num">$1.6M</td><td class="num">33</td><td class="num">$1.7M</td></tr><tr><td><b>A02</b> <span class='muted'>Finley Grant &middot; AMER</span></td><td class="num">75</td><td class="num">62.7%</td><td class="num">4</td><td class="num">$2.2M</td><td class="num">47</td><td class="num">$2.3M</td></tr><tr><td><b>A03</b> <span class='muted'>Robin Anders &middot; AMER</span></td><td class="num">70</td><td class="num">54.3%</td><td class="num">5</td><td class="num">$2.2M</td><td class="num">38</td><td class="num">$2.3M</td></tr><tr><td><b>A04</b> <span class='muted'>Noel Voss &middot; AMER</span></td><td class="num">59</td><td class="num">61.0%</td><td class="num">4</td><td class="num">$1.6M</td><td class="num">36</td><td class="num">$1.7M</td></tr><tr><td><b>A05</b> <span class='muted'>Blake Nash &middot; AMER</span></td><td class="num">75</td><td class="num">54.7%</td><td class="num">4</td><td class="num">$2.0M</td><td class="num">41</td><td class="num">$2.2M</td></tr><tr><td><b>A06</b> <span class='muted'>Riley Moss &middot; EMEA</span></td><td class="num">48</td><td class="num">66.7%</td><td class="num">5</td><td class="num">$1.5M</td><td class="num">32</td><td class="num">$1.6M</td></tr><tr><td><b>A07</b> <span class='muted'>Lee Sutter &middot; EMEA</span></td><td class="num">28</td><td class="num">57.1%</td><td class="num">3.5</td><td class="num">$725K</td><td class="num">16</td><td class="num">$734K</td></tr><tr><td><b>A08</b> <span class='muted'>Finley Gibbs &middot; EMEA</span></td><td class="num">33</td><td class="num">42.4%</td><td class="num">5</td><td class="num">$1.0M</td><td class="num">14</td><td class="num">$1.0M</td></tr></tbody></table></div>
+
+  <h2>Exceptions to fix</h2>
+  <p class="muted">Process and data problems the tracker found, with the action needed.</p>
+  <div class="scroll"><table><thead><tr><th>Type</th><th>Check</th><th>Detail</th><th>Action needed</th>
+    </tr></thead><tbody><tr><td><span class="badge serious">
+  <span aria-hidden="true">&#9888;</span> Data</span></td>
+  <td><b>Missing or invalid email</b><br><span class="muted">S05174 &middot; no email</span></td>
+  <td>Scan S05174 (Quinn Underwood, Harbor Freight) at EMEA Industry Summit can&#x27;t be matched to a lead.</td><td>Find the email (badge scan or registration) and re-upload</td></tr><tr><td><span class="badge serious">
+  <span aria-hidden="true">&#9888;</span> Data</span></td>
+  <td><b>Possible duplicate person (same name and company)</b><br><span class="muted">L06376 &middot; dakota.gibbs21@gmail.com</span></td>
+  <td>Dakota Gibbs (Riverbend Health) also appears as L00001 (dgibbs@riverbendhea.net). Review before merging.</td><td>Confirm it&#x27;s the same person, then merge the two leads in the CRM</td></tr><tr><td><span class="badge critical">
+  <span aria-hidden="true">&#9888;</span> Process</span></td>
+  <td><b>Sales review overdue (over 7 days)</b><br><span class="muted">L00012 &middot; pbrooks@summitlab.net</span></td>
+  <td>Sent to sales 2026-03-13, no review after 262 days.</td><td>Sales manager to assign a reviewer and review now</td></tr><tr><td><span class="badge critical">
+  <span aria-hidden="true">&#9888;</span> Process</span></td>
+  <td><b>Sent to sales without BDR qualification</b><br><span class="muted">L00030 &middot; acalder@ironwoodlab.co</span></td>
+  <td>Sent to sales 1 time(s) with 0 BDR qualification call(s).</td><td>BDR to complete qualification; check the hand-off process</td></tr><tr><td><span class="badge critical">
+  <span aria-hidden="true">&#9888;</span> Process</span></td>
+  <td><b>Opportunity created without sales acceptance</b><br><span class="muted">L00047 &middot; qgrant@brightpathfin.com</span></td>
+  <td>OP0003 ($28,600) created with no sales review accepting the lead.</td><td>Sales manager to confirm the opportunity is qualified</td></tr><tr><td><span class="badge critical">
+  <span aria-hidden="true">&#9888;</span> Process</span></td>
+  <td><b>Sent back to BDR 3+ times</b><br><span class="muted">L00055 &middot; kdunn@oakridgebui.io</span></td>
+  <td>Sales sent this lead back 3 times.</td><td>BDR and sales managers to agree on next step: opportunity or close</td></tr><tr><td><span class="badge serious">
+  <span aria-hidden="true">&#9888;</span> Data</span></td>
+  <td><b>Activity dated before first event</b><br><span class="muted">L01820 &middot; ptran@highlandene.com</span></td>
+  <td>SDR call on 2026-02-10 is before the lead&#x27;s first event on 2026-02-19.</td><td>Correct the activity date in the CRM</td></tr></tbody></table></div>
+
+  <footer>All names, companies, events and amounts are fabricated for demonstration.
+  Python standard library only.</footer>
+</main></body></html>

@@ -1,0 +1,198 @@
+reason,lead_id,name,company,region,sent_to_sales,sent_by_bdr,estimated_value,sent_back,reviewed_by,resubmitted_value,became_opportunity,opportunity_amount,current_stage
+Already a customer,L02991,Jordan Tolan,Clearview Energy,AMER,2026-04-14,B03,157700,2026-04-20,A01,157700,OP0083,177200,Opportunity
+Already a customer,L05665,Morgan Sutter,Keystone Logistics,AMER,2026-07-14,B02,149000,2026-07-15,A03,,,,Sent back to BDR
+Already a customer,L02717,Emerson Mercer,Pinecrest Energy,AMER,2026-04-01,B03,147900,2026-04-08,A05,,,,Sent back to BDR
+Already a customer,L02922,Logan Shah,Ironwood Foods,AMER,2026-04-04,B02,121800,2026-04-09,A05,,,,Sent back to BDR
+Already a customer,L06236,Toni Whitley,Redrock Labs,AMER,2026-10-07,B02,119900,2026-10-08,A01,,,,Closed - BDR disqualified
+Already a customer,L06005,Dakota Ortiz,Silverline Energy,AMER,2026-10-09,B02,99000,2026-10-12,A01,,,,Closed - BDR disqualified
+Already a customer,L06050,Kai Jensen,Summit Foods,EMEA,2026-10-03,B04,67700,2026-10-09,A07,67700,OP0240,63500,Opportunity
+Already a customer,L05940,Kendall Ortiz,Redrock Foods,AMER,2026-10-06,B01,67000,2026-10-13,A01,,,,Sent back to BDR
+Already a customer,L02787,Cameron Young,Summit Energy,AMER,2026-04-10,B02,52900,2026-04-16,A01,,,,Closed - BDR disqualified
+Already a customer,L04066,Sawyer Ortiz,Silverline Media,EMEA,2026-06-10,B04,50900,2026-06-14,A08,,,,Sent back to BDR
+Already a customer,L03933,Quinn Jensen,Pinecrest Manufacturing,EMEA,2026-06-04,B05,37600,2026-06-11,A08,,,,Sent back to BDR
+Already a customer,L03042,Rowan Reyes,Brightpath Systems,AMER,2026-04-14,B01,37500,2026-04-18,A04,,,,Closed - BDR disqualified
+Already a customer,L00309,Peyton Pruitt,Redrock Health,AMER,2026-03-18,B03,32700,2026-03-25,A03,,,,Sent back to BDR
+Already a customer,L00505,Parker Young,Oakridge Systems,AMER,2026-03-03,B01,25700,2026-03-07,A01,25700,,,Sent back to BDR
+Already a customer,L06247,Avery Dunn,Copperleaf Builders,EMEA,2026-09-26,B05,23300,2026-10-01,A06,23300,,,Sent back to BDR
+Already a customer,L00982,Taylor Tolan,Stonegate Retail,AMER,2026-03-17,B03,23100,2026-03-22,A03,,,,Sent back to BDR
+Already a customer,L03238,Rowan Crane,Riverbend Freight,AMER,2026-05-09,B03,22400,2026-05-12,A05,,,,Sent back to BDR
+Already a customer,L02890,Casey Crane,Riverbend Foods,EMEA,2026-04-15,B05,22000,2026-04-20,A08,,,,Sent back to BDR
+Already a customer,L06147,Hayden Ellery,Oakridge Media,AMER,2026-10-09,B02,20900,2026-10-14,A01,,,,Sent back to BDR
+Already a customer,L00243,Rowan Kemp,Redrock Manufacturing,AMER,2026-03-19,B02,20300,2026-03-26,A03,,,,Sent back to BDR
+Already a customer,L02984,Kendall Novak,Stonegate Foods,EMEA,2026-04-04,B04,13400,2026-04-09,A08,13400,,,Sent back to BDR
+Need more discovery,L05064,Morgan Ivers,Redrock Logistics,EMEA,2026-06-10,B05,174200,2026-06-14,A08,,,,Closed - BDR disqualified
+Need more discovery,L01065,Morgan Crane,Copperleaf Retail,AMER,2026-03-02,B02,98400,2026-03-04,A03,,,,Closed - BDR disqualified
+Need more discovery,L00952,Cameron Joyce,Oakridge Freight,AMER,2026-04-04,B03,88800,2026-04-10,A03,,,,Sent back to BDR
+Need more discovery,L02983,Parker Ivers,Redrock Systems,AMER,2026-04-08,B03,71700,2026-04-13,A04,,,,Sent back to BDR
+Need more discovery,L03257,Dakota Crane,Copperleaf Logistics,AMER,2026-05-09,B01,68600,2026-05-15,A05,68600,,,Sent back to BDR
+Need more discovery,L05793,Hayden Jensen,Bluewater Systems,AMER,2026-09-26,B01,55400,2026-09-28,A03,,,,Closed - BDR disqualified
+Need more discovery,L00896,Hayden Pace,Harbor Logistics,AMER,2026-03-23,B02,54500,2026-03-30,A03,,,,Sent back to BDR
+Need more discovery,L03087,Jordan Quill,Westfield Energy,EMEA,2026-04-04,B04,52000,2026-04-08,A08,52000,OP0069,51500,Opportunity
+Need more discovery,L05645,Sam Gibbs,Bluewater Systems,AMER,2026-07-11,B01,50500,2026-07-18,A03,50500,OP0173,55700,Opportunity
+Need more discovery,L02974,Jesse Reyes,Highland Foods,EMEA,2026-04-18,B05,49800,2026-04-23,A08,,,,Closed - BDR disqualified
+Need more discovery,L05435,Parker Dunn,Keystone Foods,AMER,2026-07-09,B01,48500,2026-07-16,A03,,,,Sent back to BDR
+Need more discovery,L01760,Toni Rhodes,Cedar Systems,AMER,2026-03-19,B03,45900,2026-03-20,A04,,,,Closed - BDR disqualified
+Need more discovery,L02876,Ellis Foster,Highland Media,EMEA,2026-04-16,B05,45800,2026-04-21,A06,,,,Sent back to BDR
+Need more discovery,L06016,Marley Anders,Northpeak Builders,AMER,2026-10-05,B02,41900,2026-10-11,A03,,,,Closed - BDR disqualified
+Need more discovery,L03253,Cameron Reyes,Silverline Systems,AMER,2026-05-16,B03,40200,2026-05-22,A02,,,,Closed - BDR disqualified
+Need more discovery,L02721,Kai Young,Stonegate Energy,AMER,2026-03-31,B01,39600,2026-04-07,A05,,,,Closed - BDR disqualified
+Need more discovery,L05310,Jordan Dunn,Ironwood Freight,EMEA,2026-06-16,B04,39400,2026-06-21,A08,,,,Closed - BDR disqualified
+Need more discovery,L06205,Rowan Quill,Highland Freight,AMER,2026-10-06,B01,38200,2026-10-10,A05,38200,,,Sent back to BDR
+Need more discovery,L06205,Rowan Quill,Highland Freight,AMER,2026-10-14,B01,38200,2026-10-16,A02,,,,Sent back to BDR
+Need more discovery,L05799,Kendall Moss,Oakridge Systems,AMER,2026-09-30,B02,34300,2026-10-07,A05,,,,Closed - BDR disqualified
+Need more discovery,L05602,Ellis Ewing,Keystone Builders,AMER,2026-07-06,B03,31400,2026-07-12,A05,,,,Closed - BDR disqualified
+Need more discovery,L00055,Kendall Dunn,Oakridge Builders,AMER,2026-03-29,B03,30800,2026-04-01,A02,30800,,,Sent back to BDR
+Need more discovery,L00055,Kendall Dunn,Oakridge Builders,AMER,2026-04-05,B03,30800,2026-04-08,A02,,,,Sent back to BDR
+Need more discovery,L04171,Logan Whitley,Granite Labs,EMEA,2026-06-08,B05,30700,2026-06-15,A07,,,,Closed - BDR disqualified
+Need more discovery,L06111,Alex Hollis,Copperleaf Labs,AMER,2026-10-04,B02,28300,2026-10-05,A04,,,,Sent back to BDR
+Need more discovery,L03083,Charlie Pace,Oakridge Media,EMEA,2026-04-19,B04,26700,2026-04-24,A08,,,,Closed - BDR disqualified
+Need more discovery,L00505,Parker Young,Oakridge Systems,AMER,2026-03-12,B01,25700,2026-03-14,A02,,,,Sent back to BDR
+Need more discovery,L02655,Noel Joyce,Clearview Retail,AMER,2026-03-17,B03,25700,2026-03-23,A05,,,,Closed - BDR disqualified
+Need more discovery,L04088,Taylor Novak,Redrock Freight,EMEA,2026-06-01,B05,24100,2026-06-02,A06,,,,Sent back to BDR
+Need more discovery,L06382,Jesse Moss,Keystone Labs,AMER,2026-11-20,B01,24000,2026-11-21,A01,,,,Closed - BDR disqualified
+Need more discovery,L05514,Jordan Irving,Redrock Media,AMER,2026-07-24,B01,22800,2026-07-29,A04,,,,Sent back to BDR
+Need more discovery,L05726,Sam Oakes,Northpeak Foods,AMER,2026-07-08,B02,16200,2026-07-14,A03,,,,Closed - BDR disqualified
+No budget this year,L00952,Cameron Joyce,Oakridge Freight,AMER,2026-03-23,B03,88800,2026-03-30,A02,88800,,,Sent back to BDR
+No budget this year,L01130,Peyton Tran,Brightpath Logistics,AMER,2026-03-02,B03,85400,2026-03-04,A05,,,,Sent back to BDR
+No budget this year,L02800,Sawyer Kemp,Highland Health,EMEA,2026-04-06,B04,83700,2026-04-08,A07,,,,Sent back to BDR
+No budget this year,L05421,Shawn Gibbs,Granite Retail,AMER,2026-07-13,B01,75000,2026-07-15,A04,,,,Sent back to BDR
+No budget this year,L04073,Marley Calder,Clearview Retail,EMEA,2026-06-18,B05,69700,2026-06-21,A06,,,,Closed - BDR disqualified
+No budget this year,L03257,Dakota Crane,Copperleaf Logistics,AMER,2026-05-23,B01,68600,2026-05-24,A05,,,,Sent back to BDR
+No budget this year,L05383,Charlie Ivers,Copperleaf Financial,AMER,2026-07-11,B01,64300,2026-07-15,A04,,,,Sent back to BDR
+No budget this year,L05738,Emerson Nash,Pinecrest Financial,EMEA,2026-09-29,B04,56500,2026-10-01,A08,,,,Closed - BDR disqualified
+No budget this year,L03384,Marley Young,Westfield Manufacturing,AMER,2026-05-04,B01,56200,2026-05-08,A05,,,,Sent back to BDR
+No budget this year,L10527,Quinn Whitley,Bluewater Financial,AMER,2026-11-21,B02,52100,2026-11-26,A03,,,,Sent back to BDR
+No budget this year,L03063,Riley Delgado,Redrock Energy,AMER,2026-04-12,B01,49300,2026-04-18,A01,,,,Sent back to BDR
+No budget this year,L00716,Quinn Anders,Oakridge Health,AMER,2026-03-20,B02,46100,2026-03-24,A03,46100,OP0029,48800,Opportunity
+No budget this year,L05982,Shawn Barlow,Highland Logistics,AMER,2026-10-15,B01,45000,2026-10-16,A01,,,,Sent back to BDR
+No budget this year,L03404,Toni Tolan,Bluewater Logistics,AMER,2026-05-11,B02,40500,2026-05-13,A04,40500,OP0112,37100,Opportunity
+No budget this year,L03955,Jordan Young,Stonegate Builders,EMEA,2026-06-06,B05,39100,2026-06-11,A06,,,,Closed - BDR disqualified
+No budget this year,L03004,Robin Brooks,Ironwood Health,AMER,2026-04-05,B01,27900,2026-04-07,A05,,,,Closed - BDR disqualified
+No budget this year,L05757,Jordan Whitley,Keystone Freight,AMER,2026-10-14,B02,27800,2026-10-21,A01,,,,Closed - BDR disqualified
+No budget this year,L06225,Jordan Ortiz,Northpeak Health,AMER,2026-10-04,B03,26600,2026-10-11,A03,,,,Sent back to BDR
+No budget this year,L05525,Shawn Sutter,Westfield Foods,AMER,2026-07-10,B01,24500,2026-07-13,A02,,,,Sent back to BDR
+No budget this year,L06247,Avery Dunn,Copperleaf Builders,EMEA,2026-10-04,B05,23300,2026-10-11,A07,,,,Sent back to BDR
+No budget this year,L06568,Cameron Delgado,Cedar Freight,AMER,2026-11-22,B01,22700,2026-11-27,A03,,,,Sent back to BDR
+No budget this year,L01952,Drew Barlow,Oakridge Systems,AMER,2026-03-19,B03,21600,2026-03-22,A01,,,,Sent back to BDR
+Not decision maker,L03103,Casey Wolfe,Northpeak Freight,AMER,2026-04-14,B02,137500,2026-04-15,A05,,,,Sent back to BDR
+Not decision maker,L02781,Kai Mercer,Silverline Logistics,AMER,2026-04-01,B02,119600,2026-04-06,A03,,,,Sent back to BDR
+Not decision maker,L06115,Lee Ellery,Bluewater Systems,AMER,2026-10-02,B01,116500,2026-10-08,A05,,,,Sent back to BDR
+Not decision maker,L05714,Finley Kemp,Lakeshore Labs,AMER,2026-07-07,B02,61200,2026-07-09,A01,,,,Closed - BDR disqualified
+Not decision maker,L05427,Hayden Crane,Redrock Logistics,AMER,2026-07-11,B02,60200,2026-07-18,A02,,,,Closed - BDR disqualified
+Not decision maker,L06198,Avery Novak,Summit Retail,AMER,2026-10-02,B01,50500,2026-10-07,A01,,,,Sent back to BDR
+Not decision maker,L01488,Dakota Joyce,Northpeak Systems,AMER,2026-03-16,B02,49500,2026-03-18,A01,,,,Closed - BDR disqualified
+Not decision maker,L06179,Drew Pace,Lakeshore Foods,AMER,2026-10-02,B01,47700,2026-10-03,A01,,,,Sent back to BDR
+Not decision maker,L02221,Hayden Brooks,Highland Manufacturing,AMER,2026-03-08,B01,40600,2026-03-10,A05,,,,Sent back to BDR
+Not decision maker,L05708,Kendall Ewing,Pinecrest Energy,AMER,2026-07-02,B02,36800,2026-07-06,A04,,,,Sent back to BDR
+Not decision maker,L01975,Noel Novak,Highland Retail,AMER,2026-03-17,B01,36500,2026-03-23,A04,,,,Closed - BDR disqualified
+Not decision maker,L02688,Harper Holt,Clearview Builders,AMER,2026-03-28,B03,34900,2026-04-01,A04,,,,Sent back to BDR
+Not decision maker,L06067,Shawn Novak,Lakeshore Media,AMER,2026-09-28,B03,34900,2026-10-04,A04,34900,OP0243,40000,Opportunity
+Not decision maker,L06352,Emerson Ortiz,Clearview Freight,AMER,2026-09-30,B01,33400,2026-10-03,A03,,,,Sent back to BDR
+Not decision maker,L00055,Kendall Dunn,Oakridge Builders,AMER,2026-03-24,B03,30800,2026-03-25,A02,30800,,,Sent back to BDR
+Not decision maker,L05712,Quinn Tran,Brightpath Foods,AMER,2026-07-17,B01,28800,2026-07-23,A01,,,,Sent back to BDR
+Not decision maker,L06103,Jordan Wolfe,Highland Foods,AMER,2026-10-01,B02,26300,2026-10-05,A01,26300,OP0247,31600,Opportunity
+Not decision maker,L04729,Parker Whitley,Stonegate Foods,EMEA,2026-06-13,B04,24400,2026-06-18,A07,,,,Sent back to BDR
+Not decision maker,L04604,Shawn Ivers,Riverbend Foods,EMEA,2026-06-20,B04,24300,2026-06-27,A06,,,,Closed - BDR disqualified
+Not decision maker,L04719,Skyler Calder,Bluewater Health,EMEA,2026-06-09,B05,20600,2026-06-11,A07,,,,Closed - BDR disqualified
+Not decision maker,L00216,Riley Zeller,Summit Media,AMER,2026-03-25,B01,14900,2026-04-01,A01,,,,Closed - BDR disqualified
+Not decision maker,L04376,Quinn Anders,Riverbend Logistics,EMEA,2026-06-15,B04,11200,2026-06-18,A08,,,,Sent back to BDR
+Timing - revisit next quarter,L01212,Dakota Ellery,Pinecrest Media,AMER,2026-03-21,B02,99700,2026-03-24,A02,,,,Sent back to BDR
+Timing - revisit next quarter,L03114,Avery Nash,Westfield Media,AMER,2026-04-11,B03,87700,2026-04-18,A03,,,,Closed - BDR disqualified
+Timing - revisit next quarter,L05959,Hayden Reyes,Stonegate Financial,AMER,2026-10-04,B03,83100,2026-10-08,A02,,,,Sent back to BDR
+Timing - revisit next quarter,L02936,Jesse Oakes,Westfield Manufacturing,AMER,2026-04-08,B01,77900,2026-04-12,A02,,,,Sent back to BDR
+Timing - revisit next quarter,L05720,Morgan Delgado,Riverbend Financial,AMER,2026-07-16,B03,73400,2026-07-20,A01,,,,Sent back to BDR
+Timing - revisit next quarter,L00701,Peyton Mercer,Silverline Energy,AMER,2026-03-13,B02,67100,2026-03-18,A02,,,,Closed - BDR disqualified
+Timing - revisit next quarter,L04503,Ellis Mercer,Cedar Systems,EMEA,2026-06-13,B04,59400,2026-06-20,A06,,,,Sent back to BDR
+Timing - revisit next quarter,L03382,Morgan Ellery,Summit Systems,AMER,2026-05-03,B03,55300,2026-05-05,A01,,,,Sent back to BDR
+Timing - revisit next quarter,L04497,Casey Calder,Keystone Health,EMEA,2026-06-06,B04,54800,2026-06-11,A07,,,,Closed - BDR disqualified
+Timing - revisit next quarter,L03379,Emerson Rhodes,Redrock Labs,AMER,2026-05-05,B02,47500,2026-05-09,A02,,,,Closed - BDR disqualified
+Timing - revisit next quarter,L04178,Reese Tran,Redrock Health,EMEA,2026-06-08,B05,42900,2026-06-14,A06,,,,Sent back to BDR
+Timing - revisit next quarter,L00588,Emerson Novak,Keystone Labs,AMER,2026-03-06,B01,42400,2026-03-11,A04,,,,Sent back to BDR
+Timing - revisit next quarter,L05987,Kai Ortiz,Keystone Foods,AMER,2026-10-01,B03,42200,2026-10-06,A04,,,,Sent back to BDR
+Timing - revisit next quarter,L02947,Dakota Jensen,Northpeak Logistics,AMER,2026-04-09,B03,42100,2026-04-13,A01,,,,Closed - BDR disqualified
+Timing - revisit next quarter,L06350,Taylor Dunn,Ironwood Media,EMEA,2026-10-06,B04,41200,2026-10-10,A07,,,,Sent back to BDR
+Timing - revisit next quarter,L02882,Rowan Whitley,Riverbend Energy,AMER,2026-04-10,B02,40700,2026-04-16,A02,,,,Sent back to BDR
+Timing - revisit next quarter,L04339,Robin Pace,Highland Builders,EMEA,2026-06-10,B05,39700,2026-06-15,A06,,,,Sent back to BDR
+Timing - revisit next quarter,L03067,Peyton Kemp,Riverbend Manufacturing,EMEA,2026-04-13,B04,31800,2026-04-16,A07,,,,Closed - BDR disqualified
+Timing - revisit next quarter,L04574,Avery Gibbs,Harbor Media,EMEA,2026-06-09,B05,31600,2026-06-10,A08,,,,Sent back to BDR
+Timing - revisit next quarter,L00101,Hayden Barlow,Ironwood Freight,AMER,2026-03-26,B03,27200,2026-04-01,A03,,,,Sent back to BDR
+Timing - revisit next quarter,L02504,Emerson Jensen,Northpeak Retail,AMER,2026-03-11,B03,22600,2026-03-16,A05,,,,Sent back to BDR
+Too small for sales,L05316,Charlie Ortiz,Bluewater Logistics,EMEA,2026-06-11,B04,19800,2026-06-12,A07,,,,Sent back to BDR
+Too small for sales,L00821,Logan Lang,Silverline Builders,AMER,2026-03-01,B02,19700,2026-03-02,A05,,,,Sent back to BDR
+Too small for sales,L04324,Reese Dunn,Highland Energy,EMEA,2026-06-06,B04,19500,2026-06-10,A06,,,,Closed - BDR disqualified
+Too small for sales,L06228,Lee Zeller,Pinecrest Media,AMER,2026-10-07,B01,19500,2026-10-11,A05,,,,Sent back to BDR
+Too small for sales,L03381,Cameron Pruitt,Brightpath Logistics,AMER,2026-05-02,B01,19400,2026-05-09,A05,,,,Sent back to BDR
+Too small for sales,L05520,Harper Voss,Riverbend Systems,AMER,2026-07-08,B01,19400,2026-07-13,A01,,,,Sent back to BDR
+Too small for sales,L01241,Finley Grant,Northpeak Health,AMER,2026-02-28,B03,19000,2026-03-03,A03,,,,Sent back to BDR
+Too small for sales,L00661,Kendall Vance,Granite Manufacturing,AMER,2026-03-09,B03,18700,2026-03-10,A03,,,,Sent back to BDR
+Too small for sales,L03334,Marley Lang,Ironwood Retail,AMER,2026-05-03,B02,18500,2026-05-04,A05,,,,Sent back to BDR
+Too small for sales,L05464,Casey Dunn,Harbor Energy,AMER,2026-07-02,B01,18400,2026-07-08,A02,,,,Closed - BDR disqualified
+Too small for sales,L03038,Harper Quill,Copperleaf Freight,AMER,2026-04-13,B02,18300,2026-04-16,A05,,,,Sent back to BDR
+Too small for sales,L10328,Jamie Ewing,Brightpath Manufacturing,AMER,2026-11-21,B03,18300,2026-11-26,A03,32300,,,Sales - awaiting review
+Too small for sales,L03305,Toni Ortiz,Brightpath Financial,AMER,2026-05-06,B02,18000,2026-05-09,A02,,,,Sent back to BDR
+Too small for sales,L00518,Parker Ortiz,Brightpath Builders,AMER,2026-03-20,B02,17900,2026-03-24,A01,,,,Sent back to BDR
+Too small for sales,L05410,Taylor Ewing,Clearview Retail,AMER,2026-07-17,B02,17900,2026-07-22,A01,,,,Sent back to BDR
+Too small for sales,L05672,Cameron Crane,Riverbend Manufacturing,AMER,2026-07-16,B01,17000,2026-07-21,A01,,,,Sent back to BDR
+Too small for sales,L04462,Rowan Novak,Silverline Health,EMEA,2026-05-30,B04,16900,2026-06-04,A06,27300,OP0142,26300,Opportunity
+Too small for sales,L01918,Logan Ellery,Keystone Manufacturing,AMER,2026-03-19,B03,16800,2026-03-24,A04,23900,OP0012,27800,Opportunity
+Too small for sales,L02882,Rowan Whitley,Riverbend Energy,AMER,2026-04-06,B02,16800,2026-04-07,A04,40700,,,Sent back to BDR
+Too small for sales,L06029,Jordan Holt,Brightpath Logistics,EMEA,2026-10-03,B05,16800,2026-10-07,A08,,,,Sent back to BDR
+Too small for sales,L05398,Hayden Grant,Riverbend Freight,AMER,2026-07-01,B03,16700,2026-07-06,A03,,,,Closed - BDR disqualified
+Too small for sales,L01546,Parker Yates,Northpeak Freight,AMER,2026-03-18,B03,16600,2026-03-20,A01,,,,Sent back to BDR
+Too small for sales,L05734,Drew Tran,Keystone Freight,AMER,2026-07-08,B01,16500,2026-07-15,A05,,,,Sent back to BDR
+Too small for sales,L05388,Quinn Vance,Northpeak Foods,AMER,2026-07-06,B03,16300,2026-07-12,A05,,,,Sent back to BDR
+Too small for sales,L03387,Alex Fairley,Stonegate Builders,AMER,2026-05-12,B02,16200,2026-05-13,A05,,,,Closed - BDR disqualified
+Too small for sales,L03764,Riley Joyce,Oakridge Media,EMEA,2026-06-27,B05,16000,2026-07-03,A08,,,,Sent back to BDR
+Too small for sales,L05722,Rowan Calder,Brightpath Systems,AMER,2026-07-02,B01,15600,2026-07-05,A02,24600,OP0216,21000,Opportunity
+Too small for sales,L02932,Hayden Lang,Ironwood Financial,AMER,2026-04-22,B01,15500,2026-04-24,A04,,,,Sent back to BDR
+Too small for sales,L00101,Hayden Barlow,Ironwood Freight,AMER,2026-03-15,B03,15400,2026-03-22,A03,27200,,,Sent back to BDR
+Too small for sales,L00060,Sam Young,Cedar Media,AMER,2026-03-15,B02,15300,2026-03-19,A01,,,,Closed - BDR disqualified
+Too small for sales,L04092,Jamie Brooks,Ironwood Media,EMEA,2026-06-21,B04,15200,2026-06-24,A07,,,,Sent back to BDR
+Too small for sales,L01445,Jamie Ewing,Oakridge Energy,AMER,2026-03-07,B03,15000,2026-03-10,A05,,,,Sent back to BDR
+Too small for sales,L05461,Ellis Oakes,Bluewater Manufacturing,AMER,2026-07-07,B02,15000,2026-07-09,A05,,,,Closed - BDR disqualified
+Too small for sales,L05729,Rowan Keller,Oakridge Freight,AMER,2026-07-11,B01,15000,2026-07-17,A04,,,,Sent back to BDR
+Too small for sales,L05362,Casey Brooks,Stonegate Energy,AMER,2026-07-14,B03,14800,2026-07-17,A02,,,,Sent back to BDR
+Too small for sales,L00871,Marley Irving,Stonegate Health,AMER,2026-03-07,B01,14700,2026-03-14,A01,,,,Sent back to BDR
+Too small for sales,L05622,Toni Reyes,Highland Financial,AMER,2026-07-12,B01,14700,2026-07-18,A02,,,,Closed - BDR disqualified
+Too small for sales,L04770,Quinn Rhodes,Stonegate Health,EMEA,2026-06-05,B04,14500,2026-06-07,A08,,,,Sent back to BDR
+Too small for sales,L05556,Sam Holt,Clearview Media,AMER,2026-07-03,B01,14500,2026-07-05,A04,,,,Sent back to BDR
+Too small for sales,L05671,Cameron Wolfe,Oakridge Manufacturing,AMER,2026-07-10,B03,14500,2026-07-11,A03,,,,Sent back to BDR
+Too small for sales,L00441,Riley Gibbs,Ironwood Freight,AMER,2026-03-16,B02,14400,2026-03-22,A04,,,,Sent back to BDR
+Too small for sales,L03361,Sawyer Sutter,Cedar Freight,AMER,2026-05-12,B02,14200,2026-05-13,A01,,,,Closed - BDR disqualified
+Too small for sales,L01060,Rowan Fairley,Ironwood Health,AMER,2026-03-01,B01,14000,2026-03-03,A01,,,,Sent back to BDR
+Too small for sales,L04677,Kendall Calder,Highland Systems,EMEA,2026-06-08,B05,14000,2026-06-13,A08,,,,Closed - BDR disqualified
+Too small for sales,L00397,Kendall Vance,Harbor Labs,AMER,2026-03-17,B01,13600,2026-03-19,A03,,,,Sent back to BDR
+Too small for sales,L06035,Dakota Nash,Lakeshore Energy,AMER,2026-10-05,B03,13600,2026-10-11,A02,,,,Closed - BDR disqualified
+Too small for sales,L06375,Quinn Crane,Bluewater Retail,EMEA,2026-10-06,B05,13500,2026-10-11,A08,,,,Sent back to BDR
+Too small for sales,L02984,Kendall Novak,Stonegate Foods,EMEA,2026-04-18,B04,13400,2026-04-19,A08,,,,Sent back to BDR
+Too small for sales,L01846,Jesse Nash,Copperleaf Media,AMER,2026-03-26,B03,13200,2026-03-31,A05,,,,Sent back to BDR
+Too small for sales,L05607,Marley Crane,Riverbend Logistics,AMER,2026-06-29,B02,12300,2026-06-30,A05,27100,OP0219,28200,Opportunity
+Too small for sales,L05476,Robin Anders,Redrock Media,AMER,2026-07-10,B01,12100,2026-07-12,A04,22700,OP0184,23700,Opportunity
+Too small for sales,L03338,Ellis Pruitt,Silverline Labs,AMER,2026-05-11,B01,11900,2026-05-15,A05,,,,Sent back to BDR
+Too small for sales,L06233,Toni Wolfe,Granite Logistics,AMER,2026-10-05,B02,11600,2026-10-06,A05,,,,Closed - BDR disqualified
+Too small for sales,L03188,Quinn Irving,Cedar Builders,EMEA,2026-04-03,B05,11500,2026-04-06,A06,,,,Closed - BDR disqualified
+Too small for sales,L05562,Rowan Ellery,Harbor Logistics,AMER,2026-07-04,B01,11300,2026-07-11,A01,,,,Sent back to BDR
+Too small for sales,L05746,Avery Ellery,Clearview Foods,EMEA,2026-09-27,B05,11100,2026-09-30,A08,,,,Closed - BDR disqualified
+Too small for sales,L03256,Finley Yates,Cedar Health,AMER,2026-05-08,B01,10900,2026-05-10,A02,,,,Sent back to BDR
+Too small for sales,L02772,Sam Joyce,Silverline Media,EMEA,2026-04-10,B04,10700,2026-04-17,A06,,,,Sent back to BDR
+Too small for sales,L06140,Robin Shah,Silverline Energy,EMEA,2026-10-08,B04,10500,2026-10-13,A06,,,,Sent back to BDR
+Too small for sales,L04268,Peyton Tran,Granite Systems,EMEA,2026-06-25,B05,10400,2026-06-29,A06,,,,Sent back to BDR
+Too small for sales,L02121,Drew Voss,Redrock Financial,AMER,2026-03-18,B03,10200,2026-03-19,A03,20300,OP0023,24400,Opportunity
+Too small for sales,L02667,Cameron Keller,Clearview Foods,AMER,2026-03-14,B01,10200,2026-03-20,A05,21300,OP0056,21800,Opportunity
+Too small for sales,L03006,Morgan Delgado,Keystone Foods,AMER,2026-04-09,B01,9900,2026-04-14,A03,,,,Closed - BDR disqualified
+Too small for sales,L03040,Hayden Tran,Silverline Builders,AMER,2026-04-20,B01,9700,2026-04-25,A03,,,,Closed - BDR disqualified
+Too small for sales,L05911,Jesse Ellery,Redrock Financial,AMER,2026-10-02,B01,9700,2026-10-09,A04,,,,Closed - BDR disqualified
+Too small for sales,L00659,Riley Zeller,Northpeak Logistics,AMER,2026-03-25,B03,9600,2026-03-27,A02,22300,OP0027,27800,Opportunity
+Too small for sales,L05431,Logan Dunn,Copperleaf Energy,AMER,2026-07-09,B01,9300,2026-07-12,A01,,,,Sent back to BDR
+Too small for sales,L05644,Hayden Oakes,Cedar Systems,AMER,2026-07-12,B03,9300,2026-07-18,A02,,,,Sent back to BDR
+Too small for sales,L05937,Jordan Shah,Riverbend Manufacturing,AMER,2026-10-08,B01,8800,2026-10-09,A02,,,,Sent back to BDR
+Too small for sales,L02802,Shawn Young,Copperleaf Logistics,AMER,2026-04-16,B02,8700,2026-04-21,A02,,,,Closed - BDR disqualified
+Too small for sales,L03399,Reese Shah,Pinecrest Manufacturing,AMER,2026-05-12,B03,8600,2026-05-15,A03,,,,Closed - BDR disqualified
+Too small for sales,L03319,Shawn Vance,Bluewater Health,AMER,2026-05-03,B02,7900,2026-05-07,A05,,,,Sent back to BDR
+Too small for sales,L02718,Emerson Tran,Westfield Logistics,AMER,2026-04-08,B03,7800,2026-04-13,A05,,,,Sent back to BDR
+Too small for sales,L02862,Morgan Reyes,Riverbend Systems,EMEA,2026-04-21,B05,6700,2026-04-25,A06,,,,Sent back to BDR
+Too small for sales,L05558,Sam Whitley,Lakeshore Builders,AMER,2026-07-05,B01,6200,2026-07-11,A02,,,,Sent back to BDR
+Too small for sales,L00019,Noel Delgado,Pinecrest Financial,AMER,2026-03-26,B01,5900,2026-03-30,A03,,,,Closed - BDR disqualified
+Too small for sales,L04990,Lee Novak,Highland Freight,EMEA,2026-06-07,B05,5400,2026-06-08,A07,,,,Sent back to BDR
+Too small for sales,L05791,Quinn Barlow,Summit Builders,AMER,2026-10-01,B02,5400,2026-10-04,A02,,,,Sent back to BDR
+Too small for sales,L05657,Toni Kemp,Northpeak Health,AMER,2026-07-08,B02,4300,2026-07-14,A04,,,,Closed - BDR disqualified

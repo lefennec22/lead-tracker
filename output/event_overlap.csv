@@ -1,0 +1,8 @@
+event_id,event_name,EV01,EV02,EV03,EV04,EV05,EV06,EV07
+EV01,West Coast Tech Expo,2700,143,52,0,79,81,762
+EV02,Spring Product Webinar,143,650,9,149,20,19,155
+EV03,Dallas Partner Roadshow,52,9,260,0,13,11,84
+EV04,EMEA Industry Summit,0,149,0,2099,0,71,0
+EV05,Customer Forum Salt Lake City,79,20,13,0,480,12,155
+EV06,Q3 Virtual Summit,81,19,11,71,12,820,163
+EV07,Fall Enterprise Tech Expo,762,155,84,0,155,163,5400
