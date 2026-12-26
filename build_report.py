@@ -20,6 +20,7 @@ import shutil
 from datetime import date
 
 DATA_DIR, OUT_DIR, DOCS_DIR = "data", "output", "docs"
+AS_OF = date(2026, 11, 30)          # must match generate_data.py
 
 
 def read(folder, name):
@@ -204,10 +205,10 @@ for e in backlog:
     eta = ""
     if days:
         from datetime import timedelta
-        as_of = max(date.fromisoformat(L["last_activity"]) for L in leads)
-        eta = f", so the list should be cleared in about {days} days (around {as_of + timedelta(days=int(days)):%B %-d})"
+        eta = (f", so the list should be cleared in about {days} days after the data date "
+               f"(around {AS_OF + timedelta(days=int(days)):%B %-d})")
     backlog_html += f"""<div class="callout"><b>SDR backlog: {esc(e['event_name'])}</b>
-  ({esc(e['event_date'])}). {num(e['ft_waiting_for_first_call'])} of {num(e['new_leads'])} new leads
+  ({esc(e['event_date'])}). As of {AS_OF:%B %-d}, {num(e['ft_waiting_for_first_call'])} of {num(e['new_leads'])} new leads
   ({100 - float(e['ft_called_pct']):.0f}%) are still waiting for a first call. The SDR team has made
   first calls to about {float(e['sdr_first_calls_per_day_last_14']):.0f} of its leads a day over the last two weeks{eta}.
   Its funnel numbers will keep growing until then.</div>"""
@@ -273,7 +274,8 @@ page = f"""<!DOCTYPE html>
   <h1>Event Lead Tracker <span class="tag">Demo &middot; fake data</span></h1>
   <p class="lead">Dedupes lead lists from {len(events)} marketing events into one record per person, credits
   each event on first touch and multi-touch, and follows every lead through SDR, BDR and sales review to an
-  opportunity, including leads sent back to BDR. Built by Barton Taylor. Report run {date.today():%B %-d, %Y}.</p>
+  opportunity, including leads sent back to BDR. Built by Barton Taylor. <b>Data as of {AS_OF:%B %-d, %Y}</b>;
+  report run {date.today():%B %-d, %Y}.</p>
 
   <div class="tiles">
     <div class="tile"><div class="label">Event list rows</div><div class="value">{len(scans):,}</div>
@@ -310,13 +312,15 @@ page = f"""<!DOCTYPE html>
     <tbody>{event_rows}</tbody></table></div>
 
   <h2>Overlap between events</h2>
-  <p class="muted">How many leads each pair of events shares. Darker cells share more leads; the diagonal
-  shows each event's unique leads.</p>
+  <p class="muted">How many leads each pair of events shares. Darker cells share more leads. The diagonal
+  shows every unique lead at each event, including repeat attendees, so it's larger than the
+  "New leads" column above.</p>
   <div class="scroll">{overlap_table}</div>
 
   <h2>Sent back to BDR</h2>
   <p class="muted">Why sales sent leads back, the BDR's estimated deal value, and how many the BDR team
-  resubmitted. Open a reason below the table to see its leads, largest estimated value first.</p>
+  resubmitted. Open a reason below the table to see its leads, largest estimated value first. There is one
+  row per send-back, so a lead sent back more than once appears more than once.</p>
   <div class="scroll"><table><thead><tr><th>Reason</th><th class="num">Sent back</th>
     <th class="num">Avg est. value</th><th class="num">Est. value range</th>
     <th class="num">Resubmitted</th><th class="num">Became opportunity</th></tr></thead>
